@@ -1,0 +1,75 @@
+@use "../helper/variables" as *;
+@use "../helper/mixin" as *;
+
+.login-page{
+    height: 100dvh;
+}
+
+.login{
+    flex: 1 1 0%;
+    min-height: 0;
+    margin-top: $nav-height;
+    overflow: hidden;
+
+    .container{
+        overflow-y: auto;
+    }
+
+    .row{
+        align-items: safe center;
+    }
+}
+
+.auth-panel{
+    border: 1px solid var(--line-main);
+    background-color: var(--bg-glass);
+    backdrop-filter: blur(4px);
+}
+
+.login-input{
+    border: 0;
+    border-bottom: 2px solid var(--line-main);
+    background-color: transparent;
+    cursor: text;
+
+    &:focus{
+        outline: 0;
+        border-color: var(--text-accent);
+    }
+}
+
+.login-check{
+    input{
+        accent-color: var(--text-accent);
+
+        @include hover{
+            filter: brightness(1.05);
+        }
+    }
+}
+
+.login-message{
+    min-height: $spacing-5;
+    padding-top: $spacing-1;
+    color: $danger-300;
+}
+
+// label offset effect
+.login-field{
+    padding-top: $spacing-5;
+
+    label{
+        bottom: calc($spacing-2 + 2px);
+        color: var(--muted-main);
+        pointer-events: none;
+        transform-origin: left top;
+        transition: transform .2s, color .2s;
+    }
+
+    .login-input:focus ~ label,
+    .login-input:not(:placeholder-shown) ~ label,
+    .login-input:autofill ~ label{
+        transform: translateY(calc(-1 * ($spacing-5 + $spacing-2))) scale(.9);
+        color: var(--text-main);
+    }
+}

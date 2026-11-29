@@ -1,0 +1,134 @@
+$primary: #99EEFF;
+$secondary: #FF4500;
+$neutral-100: #F2E4E4;
+$neutral-200: #E0E0E0;
+$neutral-300: #888888;
+$neutral-400: #585858;
+$neutral-500: #2B2B2B;
+$white: #FFFFFF;
+$accent-100: #0E7490;
+$accent-200: #99EEFF;
+$danger-100: #FCF1F1;
+$danger-200: #EBA7A7;
+$danger-300: #D74F4F;
+
+$spacing-1: .25rem;
+$spacing-2: .5rem;
+$spacing-3: .75rem;
+$spacing-4: 1rem;
+$spacing-5: 1.5rem;
+$spacing-6: 2rem;
+$spacing-7: 2.5rem;
+$spacing-8: 3rem;
+$spacing-9: 3.5rem;
+$spacing-10: 4rem;
+$spacing-11: 4.5rem;
+$spacing-12: 5rem;
+$spacing-13: 5.5rem;
+
+$radius-sm: 4px;
+$radius-md: 12px;
+$radius-rounded: 1000px;
+
+$display-1: 4rem;
+$display-2: 3rem;
+$headings-h1: 2.5rem;
+$headings-h2: 2rem;
+$headings-h3: 1.75rem;
+$headings-h4: 1.5rem;
+$headings-h5: 1.25rem;
+$headings-h6: 1rem;
+
+$font-family: "Noto Sans TC", sans-serif;
+
+$line-height-title: 1.2;
+$line-height-content: 1.5;
+$letter-spacing: .05rem;
+
+$fw-bold: 700;
+$fw-medium: 500;
+
+$nav-height: 76px;
+
+$cut: 22px;
+
+// [Mapping]
+$breakpoints: (
+    lg: 991px,
+    md: 767px
+);
+
+$headings: (
+    1: $headings-h1,
+    2: $headings-h2,
+    3: $headings-h3,
+    4: $headings-h4,
+    5: $headings-h5,
+    6: $headings-h6
+);
+
+$spacings: (
+    1: $spacing-1,
+    2: $spacing-2,
+    3: $spacing-3,
+    4: $spacing-4,
+    5: $spacing-5,
+    6: $spacing-6,
+    7: $spacing-7,
+    8: $spacing-8,
+    9: $spacing-9,
+    10: $spacing-10,
+    11: $spacing-11,
+    12: $spacing-12,
+    13: $spacing-13
+);
+
+$spacing-props: (
+    p: padding,
+    py: (padding-top, padding-bottom),
+    px: (padding-left, padding-right),
+    mb: margin-bottom,
+    gap: gap,
+    gy: row-gap
+);
+
+// [Setting] swiper
+$swiper-pagination-bullet-width: 2.5rem;
+$swiper-pagination-bullet-height: 6px;
+$swiper-pagination-bullet-border-radius: $radius-md;
+$swiper-pagination-bullet-horizontal-gap: .25rem;
+$swiper-pagination-bottom: 1.5rem;
+$swiper-pagination-color: $primary;
+$swiper-pagination-bullet-inactive-color: $white;
+$swiper-pagination-bullet-inactive-opacity: .4;
+$swiper-navigation-color: $primary;
+$swiper-navigation-size: 1.5rem;
+$swiper-navigation-sides-offset: 1rem;
+
+// [Setting] default: dark mode
+:root{
+    --bg-main: #{$neutral-500};
+    --text-main: #{$neutral-200};
+    --text-sub: #{$neutral-500};
+    --text-accent: #{$accent-200};
+    --border-accent: #{rgba($accent-200, .35)};
+    --muted-main: #{rgba($neutral-200, .72)};
+    --line-main: #{rgba($neutral-200, .14)};
+    --link-main: #{$primary};
+    --bg-switch: #{$neutral-300};
+    --bg-glass: #{rgba($neutral-500, .8)};
+}
+
+// [Setting] light mode
+[data-theme = "light"]{
+    --bg-main: #{$neutral-200};
+    --text-main: #{$neutral-500};
+    --text-sub: #{$neutral-200};
+    --text-accent: #{$accent-100};
+    --border-accent: #{rgba($accent-100, .35)};
+    --muted-main: #{rgba($neutral-500, .75)};
+    --line-main: #{rgba($neutral-500, .16)};
+    --link-main: #{$secondary};
+    --bg-switch: #{$neutral-100};
+    --bg-glass: #{rgba($neutral-200, .8)};
+}

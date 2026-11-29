@@ -1,0 +1,79 @@
+@use "./variables" as *;
+@use "sass:math";
+@use "sass:map";
+
+@mixin hover{
+    @media (hover: hover){
+        &:hover{
+            @content;
+        }
+    }
+}
+
+@mixin glow-box($radius: $radius-md){
+    border-radius: $radius;
+    overflow: hidden;
+    border: 3px solid var(--line-main);
+    transition:
+        border-color .3s ease,
+        box-shadow .3s ease;
+
+    .card-img{
+        overflow: hidden;
+
+        img{
+            transition: transform .3s ease;
+        }
+    }
+
+    @include hover{
+        border: 3px solid var(--border-accent);
+        box-shadow: 0 0 20px var(--border-accent);
+
+        img{
+            transform: scale(1.1);
+        }
+    }
+}
+
+// grid-system
+@mixin generate-cols($prefix: null){
+    @for $i from 1 through 12{
+        $select: if(sass($prefix): ".col-#{$prefix}-#{$i}"; else: ".col-#{$i}");
+        #{$select}{
+            flex: 0 0 math.percentage(math.div($i, 12));
+            max-width: math.percentage(math.div($i, 12));
+        }
+    }
+}
+
+// font-size
+@mixin generate-fs($prefix: null){
+    @each $num, $size in $headings{
+        $select: if(sass($prefix): ".fs-#{$prefix}-#{$num}"; else: ".fs-#{$num}");
+        #{$select}{
+            font-size: $size;
+        }
+    }
+}
+
+// rwd
+@mixin rwd($bp){
+    @media (max-width: map.get($breakpoints, $bp)){
+        @content;
+    }
+}
+
+// spacing
+@mixin generate-spacing($prefix: null){
+    @each $name, $props in $spacing-props{
+        @each $num, $size in $spacings{
+            $select: if(sass($prefix): ".#{$name}-#{$prefix}-#{$num}"; else: ".#{$name}-#{$num}");
+            #{$select}{
+                @each $prop in $props{
+                    #{$prop}: $size;
+                }
+            }
+        }
+    }
+}

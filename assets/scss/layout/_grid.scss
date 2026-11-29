@@ -1,0 +1,29 @@
+@use "../helper/variables" as *;
+@use "../helper/mixin" as *;
+
+.container{
+    max-width: 1320px;
+    margin: 0 auto;
+    padding-left: $spacing-3;
+    padding-right: $spacing-3;
+}
+
+.row{
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: calc(-1 * $spacing-3);
+    margin-right: calc(-1 * $spacing-3);
+}
+
+[class *= "col-"]{
+    padding-left: $spacing-3;
+    padding-right: $spacing-3;
+}
+
+@include generate-cols();
+
+@each $bp, $width in $breakpoints{
+    @include rwd($bp){
+        @include generate-cols($bp);
+    }
+}

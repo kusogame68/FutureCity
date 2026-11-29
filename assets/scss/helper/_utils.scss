@@ -1,0 +1,176 @@
+@use "./variables" as *;
+@use "./mixin" as *;
+
+@include generate-fs();
+@include generate-spacing();
+
+@each $bp, $width in $breakpoints{
+    @include rwd($bp){
+        @include generate-fs($bp);
+        @include generate-spacing($bp);
+    }
+}
+
+.position-fixed{
+    position: fixed;
+}
+
+.position-relative{
+    position: relative;
+}
+
+.position-absolute{
+    position: absolute;
+}
+
+.z-1{
+    z-index: 1;
+}
+
+.z-2{
+    z-index: 2;
+}
+
+.top-0{
+    top: 0;
+}
+
+.start-0{
+    left: 0;
+}
+
+.fw-bold{
+    font-weight: $fw-bold;
+}
+
+.fw-medium{
+    font-weight: $fw-medium;
+}
+
+.text-center{
+    text-align: center;
+}
+
+.text-accent{
+    color: var(--text-accent);
+}
+
+.text-neutral-500{
+    color: $neutral-500;
+}
+
+.text-neutral-200{
+    color: $neutral-200;
+}
+
+.d-flex{
+    display: flex;
+}
+
+.d-none{
+    display: none;
+}
+
+.d-block{
+    display: block;
+}
+
+.flex-column{
+    flex-direction: column;
+}
+
+.flex-row-reverse{
+    flex-direction: row-reverse;
+}
+
+.justify-content-center{
+    justify-content: center;
+}
+
+.justify-content-end{
+    justify-content: end;
+}
+
+.justify-content-between{
+    justify-content: space-between;
+}
+
+.align-items-center{
+    align-items: center;
+}
+
+.h-100{
+    height: 100%;
+}
+
+.w-100{
+    width: 100%;
+}
+
+.ratio-1{
+    aspect-ratio: 1;
+}
+
+.rounded-1{
+    border-radius: $radius-sm;
+}
+
+.rounded-2{
+    border-radius: $radius-md;
+}
+
+.rounded-circle{
+    border-radius: $radius-rounded;
+}
+
+.bg-main{
+    background-color: var(--bg-main);
+}
+
+.overflow-x-hidden{
+    overflow-x: hidden;
+}
+
+.ms-a{
+    margin-left: auto;
+}
+
+@include rwd("lg"){
+    .flex-lg-row{
+        flex-direction: row;
+    }
+
+    .d-lg-none{
+        display: none;
+    }
+
+    .d-lg-block{
+        display: block;
+    }
+
+    .justify-content-lg-start{
+        justify-content: start;
+    }
+}
+
+@include rwd("md"){
+    .d-md-none{
+        display: none;
+    }
+
+    .d-md-block{
+        display: block;
+    }
+
+    .justify-content-md-center{
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

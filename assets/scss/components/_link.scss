@@ -1,0 +1,62 @@
+@use "../helper/variables" as *;
+@use "../helper/mixin" as *;
+
+// nav-link
+.nav-link{
+    position: relative;
+    color: var(--muted-main);
+    transition: color .3s ease;
+
+    &.logged-in{
+        color: var(--link-main);
+    }
+
+    &::after{
+        content: "";
+        position: absolute;
+        bottom: calc(50% - $spacing-5);
+        left: $spacing-3;
+        right: $spacing-3;
+        height: 2px;
+        background-color: var(--link-main);
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform .3s ease;
+    }
+
+    &.active, &:focus-visible{
+        color: var(--text-main);
+
+        &::after{
+            transform: scaleX(1);
+        }
+    }
+
+    @include hover{
+        color: var(--text-main);
+
+        &::after{
+            transform: scaleX(1);
+        }
+    }
+}
+
+@include rwd("lg"){
+    .nav-link{
+        &::after{
+            display: none;
+        }
+    }
+}
+
+.primary-link{
+    background-color: $primary;
+
+    @include hover{
+        filter: brightness(1.05);
+    }
+
+    &:active{
+        filter: brightness(.9);
+    }
+}

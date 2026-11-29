@@ -1,0 +1,96 @@
+@use "../helper/mixin" as *;
+
+[class *= "btn"]{
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+}
+
+.icon-btn{
+    width: 32px;
+    height: 32px;
+    line-height: 1;
+    background-color: var(--bg-switch);
+}
+
+// theme-mode
+.icon-moon{
+    display: none;
+}
+
+.icon-sun{
+    display: block;
+}
+
+[data-theme = "light"]{
+    .icon-moon{
+        display: block;
+    }
+
+    .icon-sun{
+        display: none;
+    }
+}
+
+.menu-btn{
+    .icon-bars{
+        display: block;
+    }
+
+    .icon-xmark{
+        display: none;
+    }
+
+    &.active{
+        .icon-bars{
+            display: none;
+        }
+
+        .icon-xmark{
+            display: block;
+        }
+    }
+}
+
+.tab-btn{
+    flex: 1;
+    border-bottom: 2px solid var(--line-main);
+    color: var(--muted-main);
+
+    &.active{
+        border-color: var(--link-main);
+        color: var(--text-main);
+    }
+
+    @include hover{
+        color: var(--text-main);
+    }
+}
+
+.forget-btn{
+    color: var(--link-main);
+
+    @include hover{
+        filter: brightness(1.05);
+    }
+}
+
+.login-submit{
+    background-color: transparent;
+    border: 2px solid var(--border-accent);
+    transition:
+        background-color .3s ease,
+        color .3s ease;
+
+    @include hover{
+        background-color: var(--text-accent);
+        color: var(--text-sub);
+        filter: brightness(1.05);
+    }
+
+    &:active{
+        background-color: var(--text-accent);
+        color: var(--text-sub);
+        filter: brightness(.95);
+    }
+}

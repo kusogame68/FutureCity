@@ -1,0 +1,58 @@
+<header>
+    <nav class="position-fixed top-0 z-2 w-100 bg-main">
+        <div class="container">
+            <div class="d-flex justify-content-between">
+                <a href="index.html" class="fs-1 fw-bold py-2 px-3">Future</a>
+                <div class="d-flex fw-medium">
+
+                    <% if (!locals.simple){%>
+                        <ul class="d-flex d-lg-none">
+                            <li><a href="#brand" class="js-nav-link nav-link d-flex align-items-center h-100 px-3">品牌簡介</a></li>
+                            <li><a href="#service" class="js-nav-link nav-link d-flex align-items-center h-100 px-3">服務項目</a></li>
+                            <li><a href="#product" class="js-nav-link nav-link d-flex align-items-center h-100 px-3">產品內容</a></li>
+                            <li><a href="#news" class="js-nav-link nav-link d-flex align-items-center h-100 px-3">最新消息</a></li>
+                            <li><a href="#tech" class="js-nav-link nav-link d-flex align-items-center h-100 px-3">技術支持</a></li>
+                            <li><a href="#contact" class="js-nav-link nav-link d-flex align-items-center h-100 px-3">聯絡我們</a></li>
+                        </ul>
+                    <%}%>
+
+                    <div class="d-flex align-items-center">
+                        <a href="login.html" class="js-login-link js-nav-link nav-link d-flex align-items-center h-100 px-3">登入</a>
+                        <div class="d-flex align-items-center px-3">
+                            <button type="button" class="js-theme-btn icon-btn rounded-1" aria-label="切換深淺色">
+                                <span class="icon-moon"><%- include("./assets/images/icon/moon.svg") -%></span>
+                                <span class="icon-sun"><%- include("./assets/images/icon/sun.svg") -%></span>
+                            </button>
+                        </div>
+
+                        <% if (!locals.simple){%>
+                            <div class="d-none d-lg-block">
+                                <div class="d-flex align-items-center px-3">
+                                    <button type="button" class="js-show-menu icon-btn menu-btn rounded-1" aria-label="選單" aria-expanded="false" aria-controls="mobile-menu">
+                                        <span class="icon-bars"><%- include("./assets/images/icon/bars.svg") -%></span>
+                                        <span class="icon-xmark"><%- include("./assets/images/icon/xmark.svg") -%></span>
+                                    </button>
+                                </div>
+                            </div>
+                        <%}%>
+
+                    </div>
+                </div>
+            </div>
+
+            <% if (!locals.simple){%>
+                <div id="mobile-menu" class="mobile-menu d-none">
+                    <ul class="d-flex flex-column">
+                        <li><a href="#brand" class="js-nav-link nav-link w-100 text-center py-3">品牌簡介</a></li>
+                        <li><a href="#service" class="js-nav-link nav-link w-100 text-center py-3">服務項目</a></li>
+                        <li><a href="#product" class="js-nav-link nav-link w-100 text-center py-3">產品內容</a></li>
+                        <li><a href="#news" class="js-nav-link nav-link w-100 text-center py-3">最新消息</a></li>
+                        <li><a href="#tech" class="js-nav-link nav-link w-100 text-center py-3">技術支持</a></li>
+                        <li><a href="#contact" class="js-nav-link nav-link w-100 text-center py-3">聯絡我們</a></li>
+                    </ul>
+                </div>
+            <%}%>
+
+        </div>
+    </nav>
+</header>

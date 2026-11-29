@@ -1,0 +1,25 @@
+@use "../helper/variables" as *;
+
+.skeleton{
+    pointer-events: none;
+    animation: skeleton 1s infinite alternate;
+
+    .skeleton-title, .skeleton-text{
+        min-height: 1lh;
+        border-radius: $radius-sm;
+
+        &, *{
+            color: transparent;
+        }
+    }
+
+    .skeleton-title, .skeleton-text, .skeleton-img{
+        background-color: var(--line-main);
+    }
+}
+
+@keyframes skeleton{
+    from{
+        opacity: .4;
+    }
+}

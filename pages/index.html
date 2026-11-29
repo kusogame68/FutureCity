@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome To Future</title>
+    <meta name="description" content="FutureCity 未來城市，探索 AI 機器人、智慧城市系統、個人飛行載具等未來科技商品，掌握最新科技新聞。">
+    <meta name="author" content="Johnson">
+    <meta name="theme-color" content="#2B2B2B" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#E0E0E0" media="(prefers-color-scheme: light)">
+    <meta name="color-scheme" content="light dark">
+    <meta property="og:title" content="Welcome To Future">
+    <meta property="og:description" content="FutureCity 未來城市，探索 AI 機器人、智慧城市系統、個人飛行載具等未來科技商品，掌握最新科技新聞。">
+    <meta property="og:url" content="https://kusogame68.github.io/FutureCity/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://kusogame68.github.io/FutureCity/futurecity.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/images/icon/favicon.svg" type="image/svg+xml">
+</head>
+<body class="overflow-x-hidden">
+    <%- include("./layout/header") -%>
+
+    <main>
+        <section class="js-swiper swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img src="/assets/images/banner/futureCity.webp" alt="晨光中飛行載具穿梭於未來城市" fetchpriority="high" style="background-image: url('<%= blur.futureCity %>')">
+                </div>
+                <div class="swiper-slide">
+                    <img src="/assets/images/banner/futureCityNight.webp" alt="燈火通明的未來城市夜景" loading="lazy" style="background-image: url('<%= blur.futureCityNight %>')">
+                </div>
+                <div class="swiper-slide">
+                    <img src="/assets/images/banner/futureCityGateway.webp" alt="未來城市的入口大門" loading="lazy" style="background-image: url('<%= blur.futureCityGateway %>')">
+                </div>
+                <div class="swiper-slide">
+                    <img src="/assets/images/banner/futureArchitecture.webp" alt="造型前衛的未來建築" loading="lazy" style="background-image: url('<%= blur.futureArchitecture %>')">
+                </div>
+                <div class="swiper-slide">
+                    <img src="/assets/images/banner/futureVehicles.webp" alt="在城市中行駛與飛行的未來交通工具" loading="lazy" style="background-image: url('<%= blur.futureVehicles %>')">
+                </div>
+                <div class="swiper-slide">
+                    <img src="/assets/images/banner/futureWeapon.webp" alt="未來科技能量武器" loading="lazy" style="background-image: url('<%= blur.futureWeapon %>')">
+                </div>
+            </div>
+
+            <div class="banner-caption position-absolute z-2 px-6 py-5 text-neutral-200 rounded-2">
+                <h1 class="mb-4 fs-md-3">Welcome Future</h1>
+                <p class="mb-5 fs-5 fs-md-6">未來，不是預測，而是創造</p>
+                <a href="#brand" class="primary-link text-neutral-500 rounded-2 fw-bold py-2 px-3">Read More</a>
+            </div>
+
+            <div class="js-swiper-pagination swiper-pagination"></div>
+            <div class="js-swiper-button-prev swiper-button-prev"></div>
+            <div class="js-swiper-button-next swiper-button-next"></div>
+        </section>
+
+        <section id="brand" class="py-10 py-md-7">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-10">
+                        <h2 class="mb-8 mb-md-6" data-aos="fade-up">What's Future?</h2>
+                        <p class="text-accent fw-bold mb-4 mb-md-3" data-aos="fade-right">Future 是來自台灣的未來科技品牌，致力於讓「想像與日常並存」的科技生活提早到來。</p>
+                        <p class="mb-4 mb-md-3" data-aos="fade-right">在城市與未來的交界處，我們看見了改變的起點。Future 誕生於一群工程師與設計師的對話：他們相信，科技不該只存在於實驗室和電影裡，而應該走進真實的生活。從清晨自動開啟的智慧住宅，到穿梭在城市上空的個人載具，我們在意的是那些讓生活悄悄變好的瞬間。每一件產品不只是技術的結晶，更是對明天的一次提問。我們相信：未來，是可以被觸摸的。</p>
+                        <p data-aos="fade-right">Future 這個名字，代表我們對每一位願意相信明天的人致敬。我們不追逐噱頭，而是關注安全、永續，以及人與科技之間的溫度。我們與城市規劃者、機器人研究團隊和交通工程師合作，嚴選並打造真正能落地的前瞻產品。Future 相信，科技不是炫技，而是讓人更自在地生活。未來，不是預測，而是創造。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="service" class="py-10 py-md-7">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-10">
+                        <h2 class="mb-8 mb-md-6" data-aos="fade-up">服務項目</h2>
+                        <ul class="row gap-10">
+                            <li class="col-9 col-lg-12" data-aos="fade-right">
+                                <div class="core-item d-flex align-items-center gap-4 py-6 px-4 py-md-4">
+                                    <div class="symbol text-accent d-md-none"><%- include("./assets/images/icon/house.svg") -%></div>
+                                    <div>
+                                        <div class="d-flex justify-content-md-center align-items-center gap-4 mb-3">
+                                            <div class="symbol text-accent d-none d-md-block"><%- include("./assets/images/icon/house.svg") -%></div>
+                                            <h3 class="fs-4">智慧城市與建築</h3>
+                                        </div>
+                                        <p>清晨，建築依照日光自動調節空調；夜裡，路燈只為經過的人亮起。我們把 AI 與物聯網藏進城市的每個角落，讓資源被更聰明地分配，打造既高效又宜居、能永續發展的未來社區。</p>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="col-9 col-lg-12 ms-a" data-aos="fade-left">
+                                <div class="core-item d-flex align-items-center gap-4 py-6 px-4 py-md-4 flex-row-reverse flex-lg-row">
+                                    <div class="symbol text-accent d-md-none"><%- include("./assets/images/icon/transportation.svg") -%></div>
+                                    <div>
+                                        <div class="d-flex justify-content-end justify-content-lg-start justify-content-md-center align-items-center gap-4 mb-3">
+                                            <div class="symbol text-accent d-none d-md-block"><%- include("./assets/images/icon/transportation.svg") -%></div>
+                                            <h3 class="fs-4">未來交通技術</h3>
+                                        </div>
+                                        <p>自動駕駛避開塞車，個人飛行載具穿梭在城市上空，超高速運輸把城市間的距離縮短成一杯咖啡的時間。透過潔淨能源與共享運具，讓移動更快、更安全，也更環保。</p>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="col-9 col-lg-12" data-aos="fade-right">
+                                <div class="core-item d-flex align-items-center gap-4 py-6 px-4 py-md-4">
+                                    <div class="symbol text-accent d-md-none"><%- include("./assets/images/icon/robot.svg") -%></div>
+                                    <div>
+                                        <div class="d-flex justify-content-md-center align-items-center gap-4 mb-3">
+                                            <div class="symbol text-accent d-none d-md-block"><%- include("./assets/images/icon/robot.svg") -%></div>
+                                            <h3 class="fs-4">人工智慧與機器人</h3>
+                                        </div>
+                                        <p>在家裡，AI 助理記得你的作息；在醫院，機器人協助醫師、陪伴長者；在工廠，協作機器人承擔危險的工作。我們相信 AI 不是取代人類，而是值得信任的夥伴，讓你把時間留給真正重要的事。</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="product" class="py-10 py-md-7">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-10">
+                        <h2 data-aos="fade-up-right">產品內容</h2>
+                        <div class="py-8 py-md-6" data-aos="fade-up-left">
+                            <p>隨著科技的發展，未來的產品將更加智慧、高效，並深度融入人類生活。我們的服務包含六大品項，包括智慧城市管理系統、未來個人載具、AI 家庭助理、仿生機器人、能量武器與太空探索裝置。這些創新將徹底改變每個人的生活方式，帶來更便利與安全的未來。</p>
+                        </div>
+                        <ul class="row gy-5">
+                            <li class="col-4 col-lg-6 col-md-12" data-aos="flip-left">
+                                <div class="js-skeleton skeleton card h-100">
+                                    <div class="card-img">
+                                        <img class="ratio-1 skeleton-img" src="/assets/images/product/productCityCommandCenter.webp" alt="智慧城市控制中心" loading="lazy">
+                                    </div>
+                                    <div class="py-4">
+                                        <h3 class="skeleton-title card-title fs-5 text-center mb-4">智慧城市管理系統</h3>
+                                        <p class="skeleton-text card-text px-4">即時掌握交通、能源與公共設施，用 AI 讓整座城市運轉得更聰明、更省能。</p>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="col-4 col-lg-6 col-md-12" data-aos="flip-left">
+                                <div class="js-skeleton skeleton card h-100">
+                                    <div class="card-img">
+                                        <img class="ratio-1 skeleton-img" src="/assets/images/product/productSkyPod.webp" alt="個人飛行載具" loading="lazy">
+                                    </div>
+                                    <div class="py-4">
+                                        <h3 class="skeleton-title card-title fs-5 text-center mb-4">個人載具</h3>
+                                        <p class="skeleton-text card-text px-4">輕巧、安靜又零排放，帶你穿梭城市上空，通勤從此不再塞車。</p>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="col-4 col-lg-6 col-md-12" data-aos="flip-left">
+                                <div class="js-skeleton skeleton card h-100">
+                                    <div class="card-img">
+                                        <img class="ratio-1 skeleton-img" src="/assets/images/product/productAiHomeAssistant.webp" alt="AI 家庭助理" loading="lazy">
+                                    </div>
+                                    <div class="py-4">
+                                        <h3 class="skeleton-title card-title fs-5 text-center mb-4">AI 家庭助理</h3>
+                                        <p class="skeleton-text card-text px-4">記得你的習慣，打理家中大小事，從早晨咖啡到睡前燈光，一句話就搞定。</p>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="col-4 col-lg-6 col-md-12" data-aos="flip-left">
+                                <div class="js-skeleton skeleton card h-100">
+                                    <div class="card-img">
+                                        <img class="ratio-1 skeleton-img" src="/assets/images/product/productBionicHuman.webp" alt="擬真機器人" loading="lazy">
+                                    </div>
+                                    <div class="py-4">
+                                        <h3 class="skeleton-title card-title fs-5 text-center mb-4">仿生機器人</h3>
+                                        <p class="skeleton-text card-text px-4">擬真外型加上細膩動作，能陪伴、能協助，是你生活與工作中的可靠夥伴。</p>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="col-4 col-lg-6 col-md-12" data-aos="flip-left">
+                                <div class="js-skeleton skeleton card h-100">
+                                    <div class="card-img">
+                                        <img class="ratio-1 skeleton-img" src="/assets/images/product/productEnergyRifle.webp" alt="脈衝武器" loading="lazy">
+                                    </div>
+                                    <div class="py-4">
+                                        <h3 class="skeleton-title card-title fs-5 text-center mb-4">能量武器</h3>
+                                        <p class="skeleton-text card-text px-4">高效脈衝能量技術，精準可控，專為安全防護與緊急應變而設計。</p>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="col-4 col-lg-6 col-md-12" data-aos="flip-left">
+                                <div class="js-skeleton skeleton card h-100">
+                                    <div class="card-img">
+                                        <img class="ratio-1 skeleton-img" src="/assets/images/product/productAdvancedSpaceExplorer.webp" alt="太空探索裝置" loading="lazy">
+                                    </div>
+                                    <div class="py-4">
+                                        <h3 class="skeleton-title card-title fs-5 text-center mb-4">太空探索裝置</h3>
+                                        <p class="skeleton-text card-text px-4">耐受極端環境的探測科技，帶人類的視野越過大氣層，走向更遠的星空。</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="news" class="py-10 py-md-7">
+            <div class="container">
+                <div class="js-skeleton skeleton row justify-content-center align-items-center">
+                    <div class="col-5 col-lg-10" data-aos="zoom-in-right">
+                        <h2 class="skeleton-title mb-4 mb-md-3">最新消息</h2>
+                        <article>
+                            <h3 class="skeleton-title fs-6">一顆晶體，改寫能源的未來</h3>
+                            <div class="py-8 py-md-6">
+                                <div class="mb-8 mb-md-6">
+                                    <p class="skeleton-text mb-4 mb-md-3">科學家在研究量子真空能量時，意外發現一種結構極為穩定的晶體，並將它命名為「乙太核心」。它能自發吸收周圍的量子能量，再透過獨特的光子共振效應，轉化為穩定且持續的電能。</p>
+                                    <p class="skeleton-text">起初，研究團隊只把它當作一般晶體看待。直到某次實驗中，核心受到特定頻率的電磁場刺激，竟開始釋放出驚人的能量，而且幾乎沒有熱損耗，也不產生任何污染。這項發現，讓人類第一次看見真正取之不盡的潔淨能源。</p>
+                                </div>
+                                <ul>
+                                    <li class="skeleton-text mb-4 mb-md-3">
+                                        <strong class="fw-bold">永續運轉</strong>：單顆核心可連續運作數百年，過程零排放、無有害副產物。
+                                    </li>
+                                    <li class="skeleton-text mb-4 mb-md-3">
+                                        <strong class="fw-bold">高效轉換</strong>：能量可直接轉為電力，並依需求調整輸出頻率，從家用電器到城市電網都能供應。
+                                    </li>
+                                    <li class="skeleton-text mb-4 mb-md-3">
+                                        <strong class="fw-bold">適應極端環境</strong>：無論是極地嚴寒、沙漠酷熱，甚至外太空，都能穩定運作。
+                                    </li>
+                                    <li class="skeleton-text">
+                                        <strong class="fw-bold">取代傳統能源</strong>：不需燃料，也不受天氣影響，有望全面取代火力、核能與再生能源，終結全球能源危機。
+                                    </li>
+                                </ul>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-5 col-lg-10" data-aos="zoom-in-left">
+                        <img class="ratio-1 cut skeleton-img" src="/assets/images/news/showNewsAetheriumCore.webp" alt="乙太核心" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech" class="py-10 py-md-7">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-10">
+                        <h2 data-aos="fade-right">技術支持</h2>
+                        <div class="py-8 py-md-6" data-aos="fade-right">
+                            <p class="mb-4 mb-md-3">我們已經掌握了突破性的科技：能瞬間穿越空間的<strong class="text-accent fw-bold">空間傳送門</strong>、自由穿梭時間的<strong class="text-accent fw-bold">時間引擎</strong>，以及能隨意調整物體大小的<strong class="text-accent fw-bold">量子縮放器</strong>。這些曾經只存在於科幻小說的技術，如今已成為日常生活的一部分。</p>
+                            <p class="mb-4 mb-md-3">但我們不只著眼於未來。我們將這些技術帶回當下，為企業與個人提供專業支援，協助突破距離、時間與物理的限制。</p>
+                            <p>用未來的技術，解決現在的挑戰。這是科技與時代的完美融合。</p>
+                        </div>
+                        <ul class="row gy-5">
+                            <li class="col-4 col-lg-12" data-aos="flip-down">
+                                <div class="card h-100">
+                                    <div class="card-img">
+                                        <img class="ratio-1" src="/assets/images/tech/techSpatialPortal.webp" alt="空間傳送門" loading="lazy" style="background-image: url('<%= blur.techSpatialPortal %>')">
+                                    </div>
+                                    <div class="py-4">
+                                        <h3 class="card-title fs-5 text-center mb-4">空間傳送門</h3>
+                                        <p class="card-text px-4">結合量子糾纏與空間折射技術，只要輸入目的地，就能瞬間抵達。無論是跨城通勤、出國旅行，還是前往外星探索，距離從此不再是限制。</p>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="col-4 col-lg-12" data-aos="flip-down">
+                                <div class="card h-100">
+                                    <div class="card-img">
+                                        <img class="ratio-1" src="/assets/images/tech/techChronoEngine.webp" alt="時間引擎" loading="lazy" style="background-image: url('<%= blur.techChronoEngine %>')">
+                                    </div>
+                                    <div class="py-4">
+                                        <h3 class="card-title fs-5 text-center mb-4">時間引擎</h3>
+                                        <p class="card-text px-4">以量子時空理論與能量漩渦技術，開啟通往過去與未來的時間通道。透過直覺的操作介面，你可以見證歷史、預見明天，甚至有機會修正過去的遺憾。</p>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="col-4 col-lg-12" data-aos="flip-down">
+                                <div class="card h-100">
+                                    <div class="card-img">
+                                        <img class="ratio-1" src="/assets/images/tech/techQuantumScaler.webp" alt="量子縮放器" loading="lazy" style="background-image: url('<%= blur.techQuantumScaler %>')">
+                                    </div>
+                                    <div class="py-4">
+                                        <h3 class="card-title fs-5 text-center mb-4">量子縮放器</h3>
+                                        <p class="card-text px-4">透過超維粒子操控與質量重組技術，在不影響結構與功能的前提下自由調整物體大小。從微型探測到巨型建築施工，讓龐大的物品也能輕鬆搬運與處理。</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-10 py-md-7" data-aos="zoom-out">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-10">
+                        <div class="row gy-6">
+                            <div class="col-5 col-lg-12">
+                                <h2>聯絡我們</h2>
+                                <div class="py-8 py-md-6">
+                                    <p class="mb-4 mb-md-3">未來，不是預測，而是創造。</p>
+                                    <p>歡迎與我們來電諮詢。</p>
+                                </div>
+                                <address class="contact-list">
+                                    <ul>
+                                        <li class="mb-4">
+                                            <%- include("./assets/images/icon/location.svg") -%><span>地址：台北市信義區信義路 7 段 777 巷 777 弄 777 號 77 樓之 77</span>
+                                        </li>
+                                        <li class="mb-4">
+                                            <%- include("./assets/images/icon/phone.svg") -%><span>電話：<a href="tel:+886212345678">(02) 1234-5678</a></span>
+                                        </li>
+                                        <li class="mb-4">
+                                            <%- include("./assets/images/icon/fax.svg") -%><span>傳真：(02) 1234-5678</span>
+                                        </li>
+                                        <li>
+                                            <%- include("./assets/images/icon/mail.svg") -%><span>信箱：<a href="mailto:sample@gmail.com">sample@gmail.com</a></span>
+                                        </li>
+                                    </ul>
+                                </address>
+                            </div>
+                            <div class="col-7 col-lg-12">
+                                <iframe class="contact-map w-100 h-100 cut" title="公司位置地圖" src="https://www.google.com/maps?q=台北市信義區信義路五段7號&hl=zh-TW&z=16&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <%- include("./layout/footer") -%>
+
+    <script type="module" src="/assets/js/pages/index.js"></script>
+</body>
+</html>

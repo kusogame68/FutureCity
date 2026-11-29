@@ -1,0 +1,7 @@
+@use "../helper/mixin" as *;
+
+@include rwd("md"){
+    .text-md-sm{
+        font-size: .75rem;
+    }
+}

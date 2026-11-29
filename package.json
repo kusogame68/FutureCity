@@ -1,0 +1,35 @@
+{
+    "name": "futurecity",
+    "private": true,
+    "version": "2.0.0",
+    "description": "A responsive future-city website built with Vite, EJS, and Sass, featuring light/dark themes, a Swiper banner, scroll animations, and a demo login page.",
+    "author": "Johnson",
+    "type": "module",
+    "engines": {
+        "node": "^24.18.0"
+    },
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview",
+        "deploy": "vite build && gh-pages -d dist"
+    },
+    "devDependencies": {
+        "@unpic/placeholder": "0.1.2",
+        "blurhash": "2.0.5",
+        "ejs": "6.0.1",
+        "gh-pages": "6.3.0",
+        "glob": "14.0.6",
+        "sass": "1.105.0",
+        "sharp": "0.35.6",
+        "vite": "8.3.8",
+        "vite-plugin-ejs": "2.0.0",
+        "vite-plugin-live-reload": "3.1.0"
+    },
+    "dependencies": {
+        "@fontsource/noto-sans-tc": "5.3.1",
+        "aos": "2.3.4",
+        "sweetalert2": "11.26.26",
+        "swiper": "14.4.0"
+    }
+}

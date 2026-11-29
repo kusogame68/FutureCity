@@ -1,112 +1,115 @@
-# 未來城市 Future City Website
+# FutureCity
 
-> 一個展示未來科技與城市願景的網站，體驗未來城市的美好生活。
->
-> A website that showcases future technology and urban vision to experience the wonderful life of the future city.
+A responsive future-city website built with Vite, EJS, and Sass, featuring light/dark themes, a Swiper banner, scroll animations, and a demo login page.
 
-[![HTML](https://img.shields.io/badge/HTML-5-orange.svg)]()
-[![CSS](https://img.shields.io/badge/CSS-3-blue.svg)]()
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow.svg)]()
+Version 2.0 - Rebuilt from plain HTML / CSS / JS into Vite + EJS + Sass, with shared EJS partials, a loop-generated SCSS utility system, and accessibility improvements.
 
-![封面圖](./image/future_city2.jpg)
-
-## 專案簡介 | Project Overview
-
-採用單頁式架構（SPA）設計，以「未來城市」為視覺主軸並融入豐富動畫效果。整合了前導展示、城市與產品特色介紹、即時資訊區塊，以及完整的使用者登入介面流程。
-
-Designed with a Single Page Application (SPA) architecture, using "Future City" as the visual theme and incorporating rich animation effects. It integrates an intro showcase, city and product feature introductions, a real-time info section, and a complete user login interface flow.
+**Live Demo:** https://kusogame68.github.io/FutureCity/
 
 ---
 
-## 技術棧 | Tech Stack
+## Features
 
-- HTML5
-- CSS3<br>
-  (RWD, <br>
-  動畫效果 Animation effects, <br>
-  日夜模式 Day and night mode，)
-- JavaScript <br>
-  (動態互動 Dynamic interaction, <br>
-  加載畫面 Loading screen)
-- Rainy.js
-- Google Fonts
-- Font awesome
+* **Single-Page Home:** Brand, services, products, news, tech support, and contact sections, with smooth in-page navigation.
+* **Hero Banner:** Fade-in carousel with autoplay, pagination, and navigation, built with Swiper.
+* **Scroll Animations:** Section entrance animations powered by AOS (desktop only).
+* **Light / Dark Theme:** Follows the system preference by default; the user's choice is saved in `localStorage`.
+* **Responsive Layout:** Custom 12-column grid and utility classes, with a collapsible menu on smaller screens.
+* **Login Page:** Rain-on-glass background with rainyday.js, login / register tabs, debounced form validation, and a "remember me" option.
+* **Toast Messages:** Login, register, and logout feedback shown with SweetAlert2.
+* **BlurHash Placeholders:** Banner, tech, and login images show a blurred preview while loading, generated in `vite.config.js` with sharp and blurhash.
+* **Skeleton Loading:** Product cards and the news block show a pulsing skeleton until their images load.
+* **Accessibility:** Semantic HTML, ARIA on interactive controls, labeled error messages, and `prefers-reduced-motion` support.
 
 ---
 
-## 安裝與使用 | Installation & Usage
+## Tech Stack
 
-### 1. 下載專案 | Download Project
+* **Vite**
+* **EJS**
+* **Sass**
+* **Swiper**
+* **AOS**
+* **SweetAlert2**
+* **rainyday.js**
+* **Noto Sans TC**
+* **BlurHash**
+
+---
+
+## Getting Started
+
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/kusogame68/FutureCity-RWD.git
-cd FutureCity-RWD
+git clone https://github.com/kusogame68/FutureCity.git
+cd FutureCity
+```
+
+### 2. Prerequisites
+
+* **Node.js 24.18.0**
+
+If you use nvm:
+
+```bash
+# macOS / Linux
+nvm install
+nvm use
+
+# Windows (PowerShell)
+nvm install (Get-Content .nvmrc)
+nvm use (Get-Content .nvmrc)
+```
+
+### 3. Install Dependencies
+
+```bash
+npm ci
+```
+
+### 4. Run
+
+```bash
+npm run dev
+```
+
+The browser opens `pages/index.html` automatically.
+
+---
+
+## Project Structure
+
+```
+FutureCity/
+├── assets/
+│   ├── images/          # banner, product, tech, news, login, icon
+│   │
+│   ├── js/
+│   │   ├── pages/       # entry per page: main / index / login
+│   │   └── vendor/      # third-party scripts (rainyday.js)
+│   │
+│   └── scss/            # base / components / helper / layout / pages
+│
+├── layout/              # EJS partials: header, footer
+│
+├── pages/               # index.html, login.html
+│
+├── public/              # Open Graph image
+│
+├── .gitattributes
+├── .gitignore
+├── .npmrc
+├── .nvmrc
+├── vite.config.js
+├── package.json
+└── package-lock.json
 ```
 
 ---
 
-### 2. 開啟專案 | Open Project
+## Notes
 
-直接打開 index.html 即可在瀏覽器中查看效果。<br>
-Simply open index.html in your browser.
-
----
-
-## 功能介紹 | Features
-
-首頁動畫：首次進入會顯示 loading 畫面，增強體驗。<br>
-Home page animation : The loading screen will be displayed when entering for the first time to enhance the experience.
-
-主題設計：未來感城市設計與配色。<br>
-Theme design : futuristic urban design and color matching.
-
-RWD 響應式設計：適配手機、平板與桌面端。<br>
-RWD responsive design : suitable for mobile phones, tablets and desktops.
-
-最新消息區塊：展示城市的最新消息。<br>
-Latest News Block : Displays the latest news from the city.
-
-聯絡我們表單：方便用戶查詢。<br>
-Contact Us Form : Convenient for users to inquire.
-
-登入頁面：提供會員登入入口。<br>
-Login page : Provides member login entrance.
-
----
-
-## 常見問題 / 故障排除 | FAQ / Troubleshooting
-
-1. Loading 畫面消失太快?<br>
-   使用了 Math.max 方法，確保至少顯示 1 秒。<br>
-   調整時間可以修改 RWD.js / loading.js 的定時器。<br>
-
-Loading screen disappears too quickly?<br>
-Used the Math.max method to ensure it is displayed for at least 1 second.<br>
-Adjusting the time can modify the timer in RWD.js / loading.js.<br>
-
-2. 外部資源無法載入?<br>
-   請確保您的網路正常，或將 Google Fonts 等資源改為本地版本。<br>
-
-External resources cannot be loaded?<br>
-Please make sure your network is normal, or change resources such as Google Fonts to local versions.<br>
-
----
-
-## 相關資源 | Related Links
-
-Google Fonts<br>
-Font awesome<br>
-MDN Web Docs<br>
-
----
-
-## 預覽 | Live Demo
-
-https://kusogame68.github.io/FutureCity-RWD/
-
----
-
-## 特別感謝 | Special Thanks
-
-感謝所有給予建議與測試的朋友，讓這個項目更加完整！<br>
-Thanks to all friends who contributed ideas and testing to make this project better!
+* **No Bootstrap or jQuery:** This project intentionally avoids Bootstrap and jQuery, focusing on core HTML, Sass, and vanilla JavaScript to build a solid foundation.
+* **Demo Login Only:** Accounts are stored in the browser's `localStorage`. There is no backend, so don't use a real password.
+* **Animations on Desktop:** AOS animations are turned off on mobile devices.

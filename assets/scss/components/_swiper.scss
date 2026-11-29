@@ -1,0 +1,26 @@
+@use "swiper/css";
+@use "swiper/css/effect-fade";
+@use "swiper/css/navigation";
+@use "swiper/css/pagination";
+@use "../helper/variables" as *;
+
+.swiper{
+    --swiper-pagination-bullet-width: #{$swiper-pagination-bullet-width};
+    --swiper-pagination-bullet-height: #{$swiper-pagination-bullet-height};
+    --swiper-pagination-bullet-border-radius: #{$swiper-pagination-bullet-border-radius};
+    --swiper-pagination-bullet-horizontal-gap: #{$swiper-pagination-bullet-horizontal-gap};
+    --swiper-pagination-bottom: #{$swiper-pagination-bottom};
+    --swiper-pagination-color: #{$swiper-pagination-color};
+    --swiper-pagination-bullet-inactive-color: #{$swiper-pagination-bullet-inactive-color};
+    --swiper-pagination-bullet-inactive-opacity: #{$swiper-pagination-bullet-inactive-opacity};
+    --swiper-navigation-color: #{$swiper-navigation-color};
+    --swiper-navigation-size: #{$swiper-navigation-size};
+    --swiper-navigation-sides-offset: #{$swiper-navigation-sides-offset};
+    width: 100%;
+    height: calc(100dvh - #{$nav-height});
+    margin-top: $nav-height;
+
+    &-slide img{
+        height: 100%;
+    }
+}

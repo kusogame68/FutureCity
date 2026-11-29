@@ -1,0 +1,7 @@
+@use "../helper/variables" as *;
+
+body.swal2-toast-shown{
+    .swal2-container.swal2-top-end.toast-offset{
+        top: $nav-height;
+    }
+}

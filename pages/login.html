@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future 登入</title>
+    <meta name="author" content="Johnson">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#2B2B2B" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#E0E0E0" media="(prefers-color-scheme: light)">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="/assets/images/icon/favicon.svg" type="image/svg+xml">
+</head>
+<body class="login-page d-flex flex-column">
+    <%- include("./layout/header", {simple: true}) -%>
+
+    <main class="login position-relative">
+        <img class="js-rain position-absolute h-100" src="/assets/images/login/login.webp" alt="" style="background-image: url('<%= blur.login %>')">
+        <div class="container h-100 position-relative z-1">
+            <div class="row h-100 justify-content-center">
+                <div class="col-6 col-lg-7 col-md-11">
+                    <section class="auth-panel fw-bold rounded-2 p-8 py-lg-5 px-md-4">
+                        <h1 class="text-center fs-md-2">Future</h1>
+
+                        <div class="d-flex py-6 py-lg-5" role="tablist">
+                            <button class="tab-btn active py-2 px-3" type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="panel-login">登入</button>
+                            <button class="tab-btn py-2 px-3" type="button" role="tab" id="tab-register" aria-selected="false" aria-controls="panel-register">註冊</button>
+                        </div>
+
+                        <form class="d-flex flex-column" id="panel-login" role="tabpanel" aria-labelledby="tab-login" novalidate>
+                            <div class="login-field position-relative">
+                                <input class="js-login-input login-input w-100 py-2" type="email" id="login-email" name="email" aria-describedby="login-email-msg" autocomplete="email" placeholder=" " required>
+                                <label class="position-absolute start-0" for="login-email">信箱</label>
+                            </div>
+                            <p class="login-message mb-3" data-message="email" id="login-email-msg" aria-live="polite"></p>
+                            <div class="login-field position-relative">
+                                <input class="js-login-input login-input w-100 py-2" type="password" id="login-password" name="password" aria-describedby="login-password-msg" autocomplete="current-password" placeholder=" " required>
+                                <label class="position-absolute start-0" for="login-password">密碼</label>
+                            </div>
+                            <p class="login-message mb-3" data-message="password" id="login-password-msg" aria-live="polite"></p>
+
+                            <div class="d-flex justify-content-between align-items-center mb-6">
+                                <label class="login-check d-flex align-items-center gap-2">
+                                    <input type="checkbox" name="remember">
+                                    記住我
+                                </label>
+                                <button type="button" class="js-forget forget-btn">忘記帳密 ?</button>
+                            </div>
+
+                            <button class="login-submit rounded-2 fs-5 py-3" type="submit">登入</button>
+                        </form>
+
+                        <form class="d-flex flex-column d-none" id="panel-register" role="tabpanel" aria-labelledby="tab-register" novalidate>
+                            <div class="login-field position-relative">
+                                <input class="js-login-input login-input w-100 py-2" type="email" id="register-email" name="email" aria-describedby="register-email-msg" autocomplete="email" placeholder=" " required>
+                                <label class="position-absolute start-0" for="register-email">信箱</label>
+                            </div>
+                            <p class="login-message mb-3" data-message="email" id="register-email-msg" aria-live="polite"></p>
+                            <div class="login-field position-relative">
+                                <input class="js-login-input login-input w-100 py-2" type="password" id="register-password" name="password" aria-describedby="register-password-msg" autocomplete="new-password" placeholder=" " required>
+                                <label class="position-absolute start-0" for="register-password">密碼</label>
+                            </div>
+                            <p class="login-message mb-3" data-message="password" id="register-password-msg" aria-live="polite"></p>
+                            <div class="login-field position-relative">
+                                <input class="js-login-input login-input w-100 py-2" type="password" id="register-confirm" name="confirm" aria-describedby="register-confirm-msg" autocomplete="new-password" placeholder=" " required>
+                                <label class="position-absolute start-0" for="register-confirm">確認密碼</label>
+                            </div>
+                            <p class="login-message mb-5" data-message="confirm" id="register-confirm-msg" aria-live="polite"></p>
+
+                            <button class="login-submit rounded-2 fs-5 py-3" type="submit">註冊</button>
+                        </form>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <%- include("./layout/footer") -%>
+
+    <script type="module" src="/assets/js/pages/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+@use "../helper/mixin" as *;
+
+@include rwd("lg"){
+    .mobile-menu.active{
+        display: block;
+    }
+}
