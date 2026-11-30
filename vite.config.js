@@ -10,23 +10,20 @@ import {blurhashToDataUri} from "@unpic/placeholder";
 
 const blur = {};
 
-for (const fileName of glob.sync("assets/images/{banner,tech,login}/*.webp")){
+await Promise.all(glob.sync("assets/images/{banner,tech,login}/*.webp").map(async fileName => {
     const {data, info} = await sharp(fileName).resize(32, 32, {fit: "inside"}).ensureAlpha().raw().toBuffer({resolveWithObject: true});
     blur[path.basename(fileName, ".webp")] = blurhashToDataUri(encode(new Uint8ClampedArray(data), info.width, info.height, 4, 4));
-}
+}));
 
 const moveOutputPlugin = () => {
     return {
         name: "move-output",
         enforce: "post",
         apply: "build",
-        async generateBundle(options, bundle){
-            for (const fileName in bundle){
-                if (fileName.startsWith("pages/")){
-                    const newFileName = fileName.slice("pages/".length);
-                    bundle[fileName].fileName = newFileName;
-                }
-            }
+        generateBundle(options, bundle){
+            Object.keys(bundle).forEach(fileName => {
+                if (fileName.startsWith("pages/")) bundle[fileName].fileName = fileName.slice("pages/".length);
+            });
         }
     };
 }
