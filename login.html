@@ -10,9 +10,9 @@
     <meta name="theme-color" content="#E0E0E0" media="(prefers-color-scheme: light)">
     <meta name="color-scheme" content="light dark">
     <link rel="icon" href="/FutureCity/assets/favicon-d00SA8bH.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="/FutureCity/assets/login-BqiHcqQz.js"></script>
-  <link rel="modulepreload" crossorigin href="/FutureCity/assets/main-CP6MG-ot.js">
-  <link rel="stylesheet" crossorigin href="/FutureCity/assets/main-CfblN_kc.css">
+  <script type="module" crossorigin src="/FutureCity/assets/login-BMCemmhM.js"></script>
+  <link rel="modulepreload" crossorigin href="/FutureCity/assets/main-Dk80lewy.js">
+  <link rel="stylesheet" crossorigin href="/FutureCity/assets/main-uhmih3t6.css">
 </head>
 <body class="login-page d-flex flex-column">
     <header>
@@ -106,7 +106,33 @@
         </div>
     </main>
 
-    <footer class="py-6 py-md-4">
+    <div class="js-consent consent position-fixed z-2 p-7 p-md-4 rounded-2 d-none" role="region" aria-label="Cookie 同意">
+    <div class="js-consent-main d-flex flex-md-column align-items-center gap-5 gap-md-4">
+        <p class="consent-text">本網站使用 Google Analytics 的 Cookie 統計瀏覽人數與使用情況，以改善網站內容。</p>
+        <div class="d-flex align-items-center gap-3">
+            <button type="button" class="login-submit rounded-1 py-2 px-4" data-consent="setting">Cookie 設定</button>
+            <button type="button" class="login-submit rounded-1 py-2 px-4" data-consent="denied">拒絕</button>
+            <button type="button" class="login-submit rounded-1 py-2 px-4" data-consent="granted">接受</button>
+        </div>
+    </div>
+
+    <div class="js-consent-panel d-flex flex-md-column align-items-center gap-5 gap-md-4 d-none">
+        <div class="consent-text d-flex flex-column gap-2">
+            <p>選擇要啟用的 Cookie：</p>
+            <label class="login-check d-flex align-items-center gap-2">
+                <input class="js-consent-analytics" type="checkbox">
+                分析 Cookie（Google Analytics）
+            </label>
+        </div>
+        <button type="button" class="login-submit rounded-1 py-2 px-4" data-consent="save">儲存設定</button>
+    </div>
+
+    <button type="button" class="consent-close icon-btn rounded-1" data-consent="denied" aria-label="關閉並拒絕">
+        <span class="d-block"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="currentColor" aria-hidden="true" focusable="false"><path d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z"/></svg></span>
+    </button>
+</div>
+
+<footer class="py-6 py-md-4">
     <div class="container">
         <div class="row">
             <div class="col-12">
@@ -118,6 +144,6 @@
         </div>
     </div>
 </footer>
-
+
 </body>
 </html>
