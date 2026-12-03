@@ -20,6 +20,7 @@ Version 2.0 - Rebuilt from plain HTML / CSS / JS into Vite + EJS + Sass, with sh
 * **BlurHash Placeholders:** Banner, tech, and login images show a blurred preview while loading, generated in `vite.config.js` with sharp and blurhash.
 * **Skeleton Loading:** Product cards and the news block show a pulsing skeleton until their images load.
 * **Accessibility:** Semantic HTML, ARIA on interactive controls, labeled error messages, and `prefers-reduced-motion` support.
+* **Cookie Consent:** Accept / reject / settings banner; analytics only loads after the visitor opts in.
 
 ---
 
@@ -125,8 +126,9 @@ FutureCity/
 │
 ├── pages/               # index.html, login.html
 │
-├── public/              # Open Graph image
+├── public/              # static files served as-is
 │
+├── .env.production
 ├── .gitattributes
 ├── .gitignore
 ├── .node-version

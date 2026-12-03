@@ -6,3 +6,4 @@ import "/assets/scss/all.scss";
 
 import "/assets/js/header.js";
 import "/assets/js/footer.js";
+import "/assets/js/consent.js";

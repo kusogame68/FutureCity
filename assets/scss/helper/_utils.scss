@@ -162,6 +162,10 @@
         display: block;
     }
 
+    .flex-md-column{
+        flex-direction: column;
+    }
+
     .justify-content-md-center{
         justify-content: center;
     }

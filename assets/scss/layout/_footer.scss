@@ -1,6 +1,35 @@
+@use "../helper/variables" as *;
 @use "../helper/mixin" as *;
 
+.consent{
+    left: $spacing-4;
+    right: $spacing-4;
+    bottom: $spacing-4;
+    max-width: 960px;
+    margin: 0 auto;
+    border: 1px solid var(--line-main);
+    background-color: var(--bg-glass);
+    backdrop-filter: blur(4px);
+
+    .consent-text{
+        flex: 1;
+    }
+
+    .consent-close{
+        position: absolute;
+        top: $spacing-2;
+        right: $spacing-2;
+        width: 24px;
+        height: 24px;
+        padding: $spacing-1;
+    }
+}
+
 @include rwd("md"){
+    .consent .consent-text{
+        padding-right: $spacing-6;
+    }
+
     .text-md-sm{
         font-size: .75rem;
     }
