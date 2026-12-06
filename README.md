@@ -1,8 +1,8 @@
 # FutureCity
 
-A responsive future-city website built with Vite, EJS, and Sass, featuring light/dark themes, a Swiper banner, scroll animations, and a demo login page.
+A responsive future-city website built with Vite, EJS, Sass, and TypeScript, featuring light/dark themes, a Swiper banner, scroll animations, and a demo login page.
 
-Version 2.0 - Rebuilt from plain HTML / CSS / JS into Vite + EJS + Sass, with shared EJS partials, a loop-generated SCSS utility system, and accessibility improvements.
+Version 2.0 - Rebuilt from plain HTML / CSS / JS into Vite + EJS + Sass + TypeScript, with shared EJS partials, a loop-generated SCSS utility system, ESLint for consistent code style, and accessibility improvements.
 
 **Live Demo:** https://kusogame68.github.io/FutureCity/
 
@@ -17,7 +17,7 @@ Version 2.0 - Rebuilt from plain HTML / CSS / JS into Vite + EJS + Sass, with sh
 * **Responsive Layout:** Custom 12-column grid and utility classes, with a collapsible menu on smaller screens.
 * **Login Page:** Rain-on-glass background with rainyday.js, login / register tabs, debounced form validation, and a "remember me" option.
 * **Toast Messages:** Login, register, and logout feedback shown with SweetAlert2.
-* **BlurHash Placeholders:** Banner, tech, and login images show a blurred preview while loading, generated in `vite.config.js` with sharp and blurhash.
+* **BlurHash Placeholders:** Banner, tech, and login images show a blurred preview while loading, generated in `vite.config.ts` with sharp and blurhash.
 * **Skeleton Loading:** Product cards and the news block show a pulsing skeleton until their images load.
 * **Accessibility:** Semantic HTML, ARIA on interactive controls, labeled error messages, and `prefers-reduced-motion` support.
 * **Cookie Consent:** Accept / reject / settings banner; analytics only loads after the visitor opts in.
@@ -26,15 +26,17 @@ Version 2.0 - Rebuilt from plain HTML / CSS / JS into Vite + EJS + Sass, with sh
 
 ## Tech Stack
 
-* **Vite**
-* **EJS**
-* **Sass**
 * **Swiper**
 * **AOS**
 * **SweetAlert2**
 * **rainyday.js**
 * **Noto Sans TC**
 * **BlurHash**
+* **TypeScript**
+* **ESLint**
+* **Vite**
+* **EJS**
+* **Sass**
 
 ---
 
@@ -113,35 +115,62 @@ The browser opens `pages/index.html` automatically.
 
 ```
 FutureCity/
-├── assets/
-│   ├── images/          # banner, product, tech, news, login, icon
+├── layout/
+│   ├── footer.ejs
+│   └── header.ejs
+│
+├── pages/
+│   ├── index.html
+│   └── login.html
+│
+├── public/
+│   ├── favicon.svg
+│   ├── futurecity.png
+│   └── sitemap.xml
+│
+├── src/
+│   ├── assets/          # banner, icon, login, news, product, tech
 │   │
-│   ├── js/
-│   │   ├── pages/       # entry per page: main / index / login
-│   │   └── vendor/      # third-party scripts (rainyday.js)
+│   ├── modules/
+│   │   ├── vendor/
+│   │   │   └── rainyday.min.js
+│   │   │
+│   │   ├── aos.ts
+│   │   ├── consent.ts
+│   │   ├── footer.ts
+│   │   ├── header.ts
+│   │   ├── rain.ts
+│   │   ├── skeleton.ts
+│   │   ├── sweetalert.ts
+│   │   ├── swiper.ts
+│   │   └── verify.ts
 │   │
-│   └── scss/            # base / components / helper / layout / pages
-│
-├── layout/              # EJS partials: header, footer
-│
-├── pages/               # index.html, login.html
-│
-├── public/              # static files served as-is
+│   ├── styles/          # base / components / helper / layout / pages
+│   │   └── all.scss
+│   │
+│   ├── index.ts
+│   ├── login.ts
+│   └── main.ts
 │
 ├── .env.production
 ├── .gitattributes
 ├── .gitignore
 ├── .node-version
-├── pnpm-workspace.yaml
-├── vite.config.js
+├── eslint.config.ts
 ├── package.json
-└── pnpm-lock.yaml
+├── pnpm-lock.yaml
+├── pnpm-workspace.yaml
+├── tsconfig.json
+├── tsconfig.app.json
+├── tsconfig.base.json
+├── tsconfig.node.json
+└── vite.config.ts
 ```
 
 ---
 
 ## Notes
 
-* **No Bootstrap or jQuery:** This project intentionally avoids Bootstrap and jQuery, focusing on core HTML, Sass, and vanilla JavaScript to build a solid foundation.
+* **No Bootstrap or jQuery:** This project intentionally avoids Bootstrap and jQuery, focusing on core HTML, Sass, and vanilla TypeScript to build a solid foundation.
 * **Demo Login Only:** Accounts are stored in the browser's `localStorage`. There is no backend, so don't use a real password.
 * **Animations on Desktop:** AOS animations are turned off on mobile devices.

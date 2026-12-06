@@ -1,5 +1,5 @@
-@use "./variables" as *;
-@use "./mixin" as *;
+@use "variables" as *;
+@use "mixin" as *;
 
 @include generate-fs();
 @include generate-spacing();

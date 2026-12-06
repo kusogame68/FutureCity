@@ -1,6 +1,6 @@
 @use "../helper/variables" as *;
 
-*, *::after, *::before{
+*, *::before, *::after{
     box-sizing: border-box;
 }
 

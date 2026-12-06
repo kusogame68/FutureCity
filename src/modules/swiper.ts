@@ -1,7 +1,7 @@
 import Swiper from "swiper";
 import {Autoplay, EffectFade, Navigation, Pagination, A11y} from "swiper/modules";
 
-const swiperEl = document.querySelector(".js-swiper");
+const swiperEl = document.querySelector<HTMLElement>(".js-swiper");
 
 if (swiperEl){
     new Swiper(swiperEl, {

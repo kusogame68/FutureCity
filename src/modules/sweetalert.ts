@@ -1,6 +1,6 @@
-import Swal from "sweetalert2";
+import Swal, {type SweetAlertIcon, type SweetAlertResult, type SweetAlertTheme} from "sweetalert2";
 
-const getTheme = () => document.documentElement.dataset.theme;
+const getTheme = (): SweetAlertTheme => document.documentElement.dataset.theme === "dark"? "dark": "light";
 
 const toast = true;
 const position = "top-end";
@@ -9,7 +9,7 @@ const timer = 1000;
 const timerProgressBar = true;
 const customClass = {container: "toast-offset"};
 
-const errorMessage = (title, text = "") => Swal.fire({
+const errorMessage = (title: string, text = ""): Promise<SweetAlertResult> => Swal.fire({
     toast,
     position,
     icon: "error",
@@ -22,7 +22,7 @@ const errorMessage = (title, text = "") => Swal.fire({
     customClass
 });
 
-const commonMessage = (title, icon = "success") => Swal.fire({
+const commonMessage = (title: string, icon: SweetAlertIcon = "success"): Promise<SweetAlertResult> => Swal.fire({
     toast,
     position,
     icon,

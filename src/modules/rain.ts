@@ -1,19 +1,22 @@
 import RainyDay from "./vendor/rainyday.min.js";
 
-const image = document.querySelector(".js-rain");
-let rainEffect;
+const image = document.querySelector<HTMLImageElement>(".js-rain");
+
+if (!image) throw new Error("Can't find rain image.");
+
+let rainEffect: RainyDay | undefined;
 let lastWidth = 0;
 let lastHeight = 0;
-let resizeTimer;
+let resizeTimer: ReturnType<typeof setTimeout> | undefined;
 
-const initRainEffect = () => {
+const initRainEffect = (): void => {
     if (image.clientWidth === lastWidth && image.clientHeight === lastHeight) return;
     lastWidth = image.clientWidth;
     lastHeight = image.clientHeight;
 
     if (rainEffect){
-        rainEffect.animateDrops = () => {};
-        rainEffect.canvas.remove();
+        rainEffect.animateDrops = (): void => {};
+        (rainEffect.canvas as HTMLCanvasElement).remove();
     }
 
     rainEffect = new RainyDay({
@@ -28,7 +31,7 @@ const initRainEffect = () => {
         [7, 7, 0.2, 1],
         [2, 1, 0.5, 1]
     ], 20);
-}
+};
 
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches){
     window.addEventListener("load", initRainEffect);

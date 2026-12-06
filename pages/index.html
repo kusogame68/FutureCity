@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#2B2B2B" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#E0E0E0" media="(prefers-color-scheme: light)">
     <meta name="color-scheme" content="light dark">
-    <meta name="google-site-verification" content="5W_dEpZ4v-XTjRNmIand-HGsrBkMBqMLBl2n-kKV_fs"/>
+    <meta name="google-site-verification" content="5W_dEpZ4v-XTjRNmIand-HGsrBkMBqMLBl2n-kKV_fs">
     <meta property="og:title" content="FutureCity 未來城市 - AI 機器人與未來科技探索">
     <meta property="og:site_name" content="FutureCity">
     <meta property="og:locale" content="zh_TW">
@@ -18,47 +18,47 @@
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://kusogame68.github.io/FutureCity/futurecity.png">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="/assets/images/icon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="canonical" href="https://kusogame68.github.io/FutureCity/">
 </head>
 <body>
     <div class="overflow-x-clip">
         <%- include("./layout/header") -%>
-    
+
         <main>
             <section class="js-swiper swiper">
                 <div class="swiper-wrapper">
                     <div class="swiper-slide">
-                        <img src="/assets/images/banner/futureCity.webp" alt="晨光中飛行載具穿梭於未來城市" fetchpriority="high" style="background-image: url('<%= blur.futureCity %>')">
+                        <img src="/src/assets/banner/futureCity.webp" alt="晨光中飛行載具穿梭於未來城市" fetchpriority="high" style="background-image: url('<%= blur.futureCity %>')">
                     </div>
                     <div class="swiper-slide">
-                        <img src="/assets/images/banner/futureCityNight.webp" alt="燈火通明的未來城市夜景" loading="lazy" style="background-image: url('<%= blur.futureCityNight %>')">
+                        <img src="/src/assets/banner/futureCityNight.webp" alt="燈火通明的未來城市夜景" loading="lazy" style="background-image: url('<%= blur.futureCityNight %>')">
                     </div>
                     <div class="swiper-slide">
-                        <img src="/assets/images/banner/futureCityGateway.webp" alt="未來城市的入口大門" loading="lazy" style="background-image: url('<%= blur.futureCityGateway %>')">
+                        <img src="/src/assets/banner/futureCityGateway.webp" alt="未來城市的入口大門" loading="lazy" style="background-image: url('<%= blur.futureCityGateway %>')">
                     </div>
                     <div class="swiper-slide">
-                        <img src="/assets/images/banner/futureArchitecture.webp" alt="造型前衛的未來建築" loading="lazy" style="background-image: url('<%= blur.futureArchitecture %>')">
+                        <img src="/src/assets/banner/futureArchitecture.webp" alt="造型前衛的未來建築" loading="lazy" style="background-image: url('<%= blur.futureArchitecture %>')">
                     </div>
                     <div class="swiper-slide">
-                        <img src="/assets/images/banner/futureVehicles.webp" alt="在城市中行駛與飛行的未來交通工具" loading="lazy" style="background-image: url('<%= blur.futureVehicles %>')">
+                        <img src="/src/assets/banner/futureVehicles.webp" alt="在城市中行駛與飛行的未來交通工具" loading="lazy" style="background-image: url('<%= blur.futureVehicles %>')">
                     </div>
                     <div class="swiper-slide">
-                        <img src="/assets/images/banner/futureWeapon.webp" alt="未來科技能量武器" loading="lazy" style="background-image: url('<%= blur.futureWeapon %>')">
+                        <img src="/src/assets/banner/futureWeapon.webp" alt="未來科技能量武器" loading="lazy" style="background-image: url('<%= blur.futureWeapon %>')">
                     </div>
                 </div>
-    
+
                 <div class="banner-caption position-absolute z-2 px-6 py-5 text-neutral-200 rounded-2">
                     <h1 class="mb-4 fs-md-3">Welcome Future</h1>
                     <p class="mb-5 fs-5 fs-md-6">未來，不是預測，而是創造</p>
                     <a href="#brand" class="primary-link text-neutral-500 rounded-2 fw-bold py-2 px-3">Read More</a>
                 </div>
-    
+
                 <div class="js-swiper-pagination swiper-pagination"></div>
                 <div class="js-swiper-button-prev swiper-button-prev"></div>
                 <div class="js-swiper-button-next swiper-button-next"></div>
             </section>
-    
+
             <section id="brand" class="py-10 py-md-7">
                 <div class="container">
                     <div class="row justify-content-center">
@@ -71,7 +71,7 @@
                     </div>
                 </div>
             </section>
-    
+
             <section id="service" class="py-10 py-md-7">
                 <div class="container">
                     <div class="row justify-content-center">
@@ -80,36 +80,36 @@
                             <ul class="row gap-10">
                                 <li class="col-9 col-lg-12" data-aos="fade-right">
                                     <div class="core-item d-flex align-items-center gap-4 py-6 px-4 py-md-4">
-                                        <div class="symbol text-accent d-md-none"><%- include("./assets/images/icon/house.svg") -%></div>
+                                        <div class="symbol text-accent d-md-none"><%- include("./src/assets/icon/house.svg") -%></div>
                                         <div>
                                             <div class="d-flex justify-content-md-center align-items-center gap-4 mb-3">
-                                                <div class="symbol text-accent d-none d-md-block"><%- include("./assets/images/icon/house.svg") -%></div>
+                                                <div class="symbol text-accent d-none d-md-block"><%- include("./src/assets/icon/house.svg") -%></div>
                                                 <h3 class="fs-4">智慧城市與建築</h3>
                                             </div>
                                             <p>清晨，建築依照日光自動調節空調；夜裡，路燈只為經過的人亮起。我們把 AI 與物聯網藏進城市的每個角落，讓資源被更聰明地分配，打造既高效又宜居、能永續發展的未來社區。</p>
                                         </div>
                                     </div>
                                 </li>
-    
+
                                 <li class="col-9 col-lg-12 ms-a" data-aos="fade-left">
                                     <div class="core-item d-flex align-items-center gap-4 py-6 px-4 py-md-4 flex-row-reverse flex-lg-row">
-                                        <div class="symbol text-accent d-md-none"><%- include("./assets/images/icon/transportation.svg") -%></div>
+                                        <div class="symbol text-accent d-md-none"><%- include("./src/assets/icon/transportation.svg") -%></div>
                                         <div>
                                             <div class="d-flex justify-content-end justify-content-lg-start justify-content-md-center align-items-center gap-4 mb-3">
-                                                <div class="symbol text-accent d-none d-md-block"><%- include("./assets/images/icon/transportation.svg") -%></div>
+                                                <div class="symbol text-accent d-none d-md-block"><%- include("./src/assets/icon/transportation.svg") -%></div>
                                                 <h3 class="fs-4">未來交通技術</h3>
                                             </div>
                                             <p>自動駕駛避開塞車，個人飛行載具穿梭在城市上空，超高速運輸把城市間的距離縮短成一杯咖啡的時間。透過潔淨能源與共享運具，讓移動更快、更安全，也更環保。</p>
                                         </div>
                                     </div>
                                 </li>
-    
+
                                 <li class="col-9 col-lg-12" data-aos="fade-right">
                                     <div class="core-item d-flex align-items-center gap-4 py-6 px-4 py-md-4">
-                                        <div class="symbol text-accent d-md-none"><%- include("./assets/images/icon/robot.svg") -%></div>
+                                        <div class="symbol text-accent d-md-none"><%- include("./src/assets/icon/robot.svg") -%></div>
                                         <div>
                                             <div class="d-flex justify-content-md-center align-items-center gap-4 mb-3">
-                                                <div class="symbol text-accent d-none d-md-block"><%- include("./assets/images/icon/robot.svg") -%></div>
+                                                <div class="symbol text-accent d-none d-md-block"><%- include("./src/assets/icon/robot.svg") -%></div>
                                                 <h3 class="fs-4">人工智慧與機器人</h3>
                                             </div>
                                             <p>在家裡，AI 助理記得你的作息；在醫院，機器人協助醫師、陪伴長者；在工廠，協作機器人承擔危險的工作。我們相信 AI 不是取代人類，而是值得信任的夥伴，讓你把時間留給真正重要的事。</p>
@@ -121,7 +121,7 @@
                     </div>
                 </div>
             </section>
-    
+
             <section id="product" class="py-10 py-md-7">
                 <div class="container">
                     <div class="row justify-content-center">
@@ -134,7 +134,7 @@
                                 <li class="col-4 col-lg-6 col-md-12" data-aos="flip-left">
                                     <div class="js-skeleton skeleton card h-100">
                                         <div class="card-img">
-                                            <img class="ratio-1 skeleton-img" src="/assets/images/product/productCityCommandCenter.webp" alt="智慧城市控制中心" loading="lazy">
+                                            <img class="ratio-1 skeleton-img" src="/src/assets/product/productCityCommandCenter.webp" alt="智慧城市控制中心" loading="lazy">
                                         </div>
                                         <div class="py-4">
                                             <h3 class="skeleton-title card-title fs-5 text-center mb-4">智慧城市管理系統</h3>
@@ -142,11 +142,11 @@
                                         </div>
                                     </div>
                                 </li>
-    
+
                                 <li class="col-4 col-lg-6 col-md-12" data-aos="flip-left">
                                     <div class="js-skeleton skeleton card h-100">
                                         <div class="card-img">
-                                            <img class="ratio-1 skeleton-img" src="/assets/images/product/productSkyPod.webp" alt="個人飛行載具" loading="lazy">
+                                            <img class="ratio-1 skeleton-img" src="/src/assets/product/productSkyPod.webp" alt="個人飛行載具" loading="lazy">
                                         </div>
                                         <div class="py-4">
                                             <h3 class="skeleton-title card-title fs-5 text-center mb-4">個人載具</h3>
@@ -154,11 +154,11 @@
                                         </div>
                                     </div>
                                 </li>
-    
+
                                 <li class="col-4 col-lg-6 col-md-12" data-aos="flip-left">
                                     <div class="js-skeleton skeleton card h-100">
                                         <div class="card-img">
-                                            <img class="ratio-1 skeleton-img" src="/assets/images/product/productAiHomeAssistant.webp" alt="AI 家庭助理" loading="lazy">
+                                            <img class="ratio-1 skeleton-img" src="/src/assets/product/productAiHomeAssistant.webp" alt="AI 家庭助理" loading="lazy">
                                         </div>
                                         <div class="py-4">
                                             <h3 class="skeleton-title card-title fs-5 text-center mb-4">AI 家庭助理</h3>
@@ -166,11 +166,11 @@
                                         </div>
                                     </div>
                                 </li>
-    
+
                                 <li class="col-4 col-lg-6 col-md-12" data-aos="flip-left">
                                     <div class="js-skeleton skeleton card h-100">
                                         <div class="card-img">
-                                            <img class="ratio-1 skeleton-img" src="/assets/images/product/productBionicHuman.webp" alt="擬真機器人" loading="lazy">
+                                            <img class="ratio-1 skeleton-img" src="/src/assets/product/productBionicHuman.webp" alt="擬真機器人" loading="lazy">
                                         </div>
                                         <div class="py-4">
                                             <h3 class="skeleton-title card-title fs-5 text-center mb-4">仿生機器人</h3>
@@ -178,11 +178,11 @@
                                         </div>
                                     </div>
                                 </li>
-    
+
                                 <li class="col-4 col-lg-6 col-md-12" data-aos="flip-left">
                                     <div class="js-skeleton skeleton card h-100">
                                         <div class="card-img">
-                                            <img class="ratio-1 skeleton-img" src="/assets/images/product/productEnergyRifle.webp" alt="脈衝武器" loading="lazy">
+                                            <img class="ratio-1 skeleton-img" src="/src/assets/product/productEnergyRifle.webp" alt="脈衝武器" loading="lazy">
                                         </div>
                                         <div class="py-4">
                                             <h3 class="skeleton-title card-title fs-5 text-center mb-4">能量武器</h3>
@@ -190,11 +190,11 @@
                                         </div>
                                     </div>
                                 </li>
-    
+
                                 <li class="col-4 col-lg-6 col-md-12" data-aos="flip-left">
                                     <div class="js-skeleton skeleton card h-100">
                                         <div class="card-img">
-                                            <img class="ratio-1 skeleton-img" src="/assets/images/product/productAdvancedSpaceExplorer.webp" alt="太空探索裝置" loading="lazy">
+                                            <img class="ratio-1 skeleton-img" src="/src/assets/product/productAdvancedSpaceExplorer.webp" alt="太空探索裝置" loading="lazy">
                                         </div>
                                         <div class="py-4">
                                             <h3 class="skeleton-title card-title fs-5 text-center mb-4">太空探索裝置</h3>
@@ -207,7 +207,7 @@
                     </div>
                 </div>
             </section>
-    
+
             <section id="news" class="py-10 py-md-7">
                 <div class="container">
                     <div class="js-skeleton skeleton row justify-content-center align-items-center">
@@ -238,12 +238,12 @@
                             </article>
                         </div>
                         <div class="col-5 col-lg-10" data-aos="zoom-in-left">
-                            <img class="ratio-1 cut skeleton-img" src="/assets/images/news/showNewsAetheriumCore.webp" alt="乙太核心" loading="lazy">
+                            <img class="ratio-1 cut skeleton-img" src="/src/assets/news/showNewsAetheriumCore.webp" alt="乙太核心" loading="lazy">
                         </div>
                     </div>
                 </div>
             </section>
-    
+
             <section id="tech" class="py-10 py-md-7">
                 <div class="container">
                     <div class="row justify-content-center">
@@ -258,7 +258,7 @@
                                 <li class="col-4 col-lg-12" data-aos="flip-down">
                                     <div class="card h-100">
                                         <div class="card-img">
-                                            <img class="ratio-1" src="/assets/images/tech/techSpatialPortal.webp" alt="空間傳送門" loading="lazy" style="background-image: url('<%= blur.techSpatialPortal %>')">
+                                            <img class="ratio-1" src="/src/assets/tech/techSpatialPortal.webp" alt="空間傳送門" loading="lazy" style="background-image: url('<%= blur.techSpatialPortal %>')">
                                         </div>
                                         <div class="py-4">
                                             <h3 class="card-title fs-5 text-center mb-4">空間傳送門</h3>
@@ -266,11 +266,11 @@
                                         </div>
                                     </div>
                                 </li>
-    
+
                                 <li class="col-4 col-lg-12" data-aos="flip-down">
                                     <div class="card h-100">
                                         <div class="card-img">
-                                            <img class="ratio-1" src="/assets/images/tech/techChronoEngine.webp" alt="時間引擎" loading="lazy" style="background-image: url('<%= blur.techChronoEngine %>')">
+                                            <img class="ratio-1" src="/src/assets/tech/techChronoEngine.webp" alt="時間引擎" loading="lazy" style="background-image: url('<%= blur.techChronoEngine %>')">
                                         </div>
                                         <div class="py-4">
                                             <h3 class="card-title fs-5 text-center mb-4">時間引擎</h3>
@@ -278,11 +278,11 @@
                                         </div>
                                     </div>
                                 </li>
-    
+
                                 <li class="col-4 col-lg-12" data-aos="flip-down">
                                     <div class="card h-100">
                                         <div class="card-img">
-                                            <img class="ratio-1" src="/assets/images/tech/techQuantumScaler.webp" alt="量子縮放器" loading="lazy" style="background-image: url('<%= blur.techQuantumScaler %>')">
+                                            <img class="ratio-1" src="/src/assets/tech/techQuantumScaler.webp" alt="量子縮放器" loading="lazy" style="background-image: url('<%= blur.techQuantumScaler %>')">
                                         </div>
                                         <div class="py-4">
                                             <h3 class="card-title fs-5 text-center mb-4">量子縮放器</h3>
@@ -295,7 +295,7 @@
                     </div>
                 </div>
             </section>
-    
+
             <section id="contact" class="py-10 py-md-7" data-aos="zoom-out">
                 <div class="container">
                     <div class="row justify-content-center">
@@ -310,16 +310,16 @@
                                     <address class="contact-list">
                                         <ul>
                                             <li class="mb-4">
-                                                <%- include("./assets/images/icon/location.svg") -%><span>地址：台北市信義區信義路 7 段 777 巷 777 弄 777 號 77 樓之 77</span>
+                                                <%- include("./src/assets/icon/location.svg") -%><span>地址：台北市信義區信義路 7 段 777 巷 777 弄 777 號 77 樓之 77</span>
                                             </li>
                                             <li class="mb-4">
-                                                <%- include("./assets/images/icon/phone.svg") -%><span>電話：<a href="tel:+886212345678">(02) 1234-5678</a></span>
+                                                <%- include("./src/assets/icon/phone.svg") -%><span>電話：<a href="tel:+886212345678">(02) 1234-5678</a></span>
                                             </li>
                                             <li class="mb-4">
-                                                <%- include("./assets/images/icon/fax.svg") -%><span>傳真：(02) 1234-5678</span>
+                                                <%- include("./src/assets/icon/fax.svg") -%><span>傳真：(02) 1234-5678</span>
                                             </li>
                                             <li>
-                                                <%- include("./assets/images/icon/mail.svg") -%><span>信箱：<a href="mailto:sample@gmail.com">sample@gmail.com</a></span>
+                                                <%- include("./src/assets/icon/mail.svg") -%><span>信箱：<a href="mailto:sample@gmail.com">sample@gmail.com</a></span>
                                             </li>
                                         </ul>
                                     </address>
@@ -333,9 +333,9 @@
                 </div>
             </section>
         </main>
-    
+
         <%- include("./layout/footer") -%>
     </div>
-    <script type="module" src="/assets/js/pages/index.js"></script>
+    <script type="module" src="/src/index.ts"></script>
 </body>
 </html>
