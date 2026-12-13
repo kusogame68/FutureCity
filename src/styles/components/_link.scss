@@ -2,16 +2,16 @@
 @use "../helper/mixin" as *;
 
 // nav-link
-.nav-link{
+.nav-link {
     position: relative;
     color: var(--muted-main);
-    transition: color .3s ease;
+    transition: color 0.3s ease;
 
-    &.logged-in{
+    &.logged-in {
         color: var(--link-main);
     }
 
-    &::after{
+    &::after {
         content: "";
         position: absolute;
         bottom: calc(50% - $spacing-5);
@@ -21,42 +21,43 @@
         background-color: var(--link-main);
         transform: scaleX(0);
         transform-origin: center;
-        transition: transform .3s ease;
+        transition: transform 0.3s ease;
     }
 
-    &.active, &:focus-visible{
+    &.active,
+    &:focus-visible {
         color: var(--text-main);
 
-        &::after{
+        &::after {
             transform: scaleX(1);
         }
     }
 
-    @include hover{
+    @include hover {
         color: var(--text-main);
 
-        &::after{
+        &::after {
             transform: scaleX(1);
         }
     }
 }
 
-@include rwd("lg"){
-    .nav-link{
-        &::after{
+@include rwd("lg") {
+    .nav-link {
+        &::after {
             display: none;
         }
     }
 }
 
-.primary-link{
+.primary-link {
     background-color: $primary;
 
-    @include hover{
+    @include hover {
         filter: brightness(1.05);
     }
 
-    &:active{
-        filter: brightness(.9);
+    &:active {
+        filter: brightness(0.9);
     }
 }

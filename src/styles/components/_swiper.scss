@@ -4,7 +4,7 @@
 @use "swiper/css/pagination";
 @use "../helper/variables" as *;
 
-.swiper{
+.swiper {
     --swiper-pagination-bullet-width: #{$swiper-pagination-bullet-width};
     --swiper-pagination-bullet-height: #{$swiper-pagination-bullet-height};
     --swiper-pagination-bullet-border-radius: #{$swiper-pagination-bullet-border-radius};
@@ -20,7 +20,7 @@
     height: calc(100dvh - #{$nav-height});
     margin-top: $nav-height;
 
-    &-slide img{
+    &-slide img {
         height: 100%;
     }
 }

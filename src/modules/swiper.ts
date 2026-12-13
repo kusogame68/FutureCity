@@ -1,9 +1,9 @@
 import Swiper from "swiper";
-import {Autoplay, EffectFade, Navigation, Pagination, A11y} from "swiper/modules";
+import { Autoplay, EffectFade, Navigation, Pagination, A11y } from "swiper/modules";
 
 const swiperEl = document.querySelector<HTMLElement>(".js-swiper");
 
-if (swiperEl){
+if (swiperEl) {
     new Swiper(swiperEl, {
         modules: [Autoplay, EffectFade, Navigation, Pagination, A11y],
         speed: 800,
@@ -12,22 +12,22 @@ if (swiperEl){
         lazyPreloadPrevNext: 1,
 
         autoplay: {
-            delay: 3000
+            delay: 3000,
         },
 
         effect: "fade",
         fadeEffect: {
-            crossFade: true
+            crossFade: true,
         },
 
         pagination: {
             el: ".js-swiper-pagination",
-            clickable: true
+            clickable: true,
         },
 
         navigation: {
             nextEl: ".js-swiper-button-next",
-            prevEl: ".js-swiper-button-prev"
+            prevEl: ".js-swiper-button-prev",
         },
 
         a11y: {
@@ -35,7 +35,7 @@ if (swiperEl){
             prevSlideMessage: "上一張",
             nextSlideMessage: "下一張",
             paginationBulletMessage: "前往第 {{index}} 張",
-            slideLabelMessage: "第 {{index}} 張，共 {{slidesLength}} 張"
-        }
+            slideLabelMessage: "第 {{index}} 張，共 {{slidesLength}} 張",
+        },
     });
 }

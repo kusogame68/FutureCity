@@ -1,5 +1,5 @@
 @use "../helper/mixin" as *;
 
-.card{
+.card {
     @include glow-box;
 }

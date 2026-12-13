@@ -14,7 +14,7 @@ const initRainEffect = (): void => {
     lastWidth = image.clientWidth;
     lastHeight = image.clientHeight;
 
-    if (rainEffect){
+    if (rainEffect) {
         rainEffect.animateDrops = (): void => {};
         (rainEffect.canvas as HTMLCanvasElement).remove();
     }
@@ -23,17 +23,20 @@ const initRainEffect = (): void => {
         image,
         parentElement: image.parentElement,
         gravityAngle: Math.PI / 3,
-        fps: 30
+        fps: 30,
     });
 
-    rainEffect.rain([
-        [10, 8, 0.05, 1],
-        [7, 7, 0.2, 1],
-        [2, 1, 0.5, 1]
-    ], 20);
+    rainEffect.rain(
+        [
+            [10, 8, 0.05, 1],
+            [7, 7, 0.2, 1],
+            [2, 1, 0.5, 1],
+        ],
+        20,
+    );
 };
 
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches){
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     window.addEventListener("load", initRainEffect);
     window.addEventListener("resize", () => {
         clearTimeout(resizeTimer);

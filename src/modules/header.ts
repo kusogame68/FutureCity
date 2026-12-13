@@ -1,4 +1,4 @@
-import {message} from "./sweetalert.ts";
+import { message } from "./sweetalert.ts";
 
 // theme-mode
 const mode = document.documentElement.dataset;
@@ -7,15 +7,15 @@ const themeBtn = document.querySelector<HTMLButtonElement>(".js-theme-btn");
 
 if (!themeBtn) throw new Error("Can't find theme button.");
 
-mode.theme = localStorage.getItem("theme")?? (preferDarkMode? "dark": "light");
+mode.theme = localStorage.getItem("theme") ?? (preferDarkMode ? "dark" : "light");
 
 themeBtn.addEventListener("click", () => {
-    mode.theme = mode.theme === "light"? "dark": "light";
+    mode.theme = mode.theme === "light" ? "dark" : "light";
     localStorage.setItem("theme", mode.theme);
 });
 
 // js-nav-link
-document.addEventListener("click", e => {
+document.addEventListener("click", (e) => {
     const currentActive = document.querySelector(".js-nav-link.active");
     if (currentActive) currentActive.classList.remove("active");
 
@@ -28,7 +28,7 @@ document.addEventListener("click", e => {
 const showMenu = document.querySelector<HTMLButtonElement>(".js-show-menu");
 const mobileMenu = document.querySelector<HTMLElement>("#mobile-menu");
 
-if (showMenu && mobileMenu){
+if (showMenu && mobileMenu) {
     const setMenu = (isOpen: boolean): void => {
         showMenu.classList.toggle("active", isOpen);
         mobileMenu.classList.toggle("active", isOpen);
@@ -37,7 +37,7 @@ if (showMenu && mobileMenu){
 
     showMenu.addEventListener("click", () => setMenu(!showMenu.classList.contains("active")));
 
-    mobileMenu.addEventListener("click", e => {
+    mobileMenu.addEventListener("click", (e) => {
         if (!(e.target instanceof Element) || !e.target.closest(".js-nav-link")) return;
         setMenu(false);
     });
@@ -50,8 +50,8 @@ const loginLink = document.querySelector<HTMLAnchorElement>(".js-login-link");
 if (!loginLink) throw new Error("Can't find login link.");
 
 const setLoginLink = (isLogin: boolean): void => {
-    loginLink.textContent = isLogin? "登出": "登入";
-    loginLink.href = isLogin? "#": "login.html";
+    loginLink.textContent = isLogin ? "登出" : "登入";
+    loginLink.href = isLogin ? "#" : "login.html";
     loginLink.classList.toggle("logged-in", isLogin);
 };
 

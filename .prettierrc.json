@@ -1,0 +1,12 @@
+{
+    "$schema": "https://json.schemastore.org/prettierrc",
+    "semi": true,
+    "singleQuote": false,
+    "printWidth": 100,
+    "overrides": [
+        {
+            "files": "*.ejs",
+            "options": { "parser": "html" }
+        }
+    ]
+}

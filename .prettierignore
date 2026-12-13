@@ -1,0 +1,4 @@
+src/modules/vendor/
+src/styles/base/_reset.scss
+pnpm-lock.yaml
+pnpm-workspace.yaml

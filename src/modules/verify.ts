@@ -1,24 +1,24 @@
-import {message} from "./sweetalert.ts";
-import {loginKey} from "./header.ts";
+import { message } from "./sweetalert.ts";
+import { loginKey } from "./header.ts";
 
-interface AuthFields extends HTMLFormControlsCollection{
+interface AuthFields extends HTMLFormControlsCollection {
     email: HTMLInputElement;
     password: HTMLInputElement;
 }
 
-interface LoginFields extends AuthFields{
+interface LoginFields extends AuthFields {
     remember: HTMLInputElement;
 }
 
-interface AuthForm extends HTMLFormElement{
+interface AuthForm extends HTMLFormElement {
     readonly elements: AuthFields;
 }
 
-interface LoginForm extends HTMLFormElement{
+interface LoginForm extends HTMLFormElement {
     readonly elements: LoginFields;
 }
 
-interface User{
+interface User {
     email: string;
     password: string;
 }
@@ -30,13 +30,17 @@ const tabs = document.querySelectorAll<HTMLButtonElement>("[role='tab']");
 if (!tabList) throw new Error("Can't find tab list.");
 
 const switchTab = (tab: HTMLButtonElement): void => {
-    tabs.forEach(item => {
+    tabs.forEach((item) => {
         const isActive = item === tab;
-        const panel = document.querySelector<HTMLFormElement>(`#${item.getAttribute("aria-controls")}`);
+        const panel = document.querySelector<HTMLFormElement>(
+            `#${item.getAttribute("aria-controls")}`,
+        );
         if (!panel) return;
 
         if (!isActive) panel.reset();
-        panel.querySelectorAll("p").forEach(p => {p.textContent = ""});
+        panel.querySelectorAll("p").forEach((p) => {
+            p.textContent = "";
+        });
 
         item.classList.toggle("active", isActive);
         item.setAttribute("aria-selected", String(isActive));
@@ -79,10 +83,12 @@ const verify = (target: HTMLInputElement): boolean => {
     const isRegister = form.id === "panel-register";
 
     if (!value.length) result = "必填";
-    else if (isRegister){
+    else if (isRegister) {
         if (target.name === "email" && !emailReg.test(value)) result = "信箱格式不正確";
-        else if (target.name === "password" && !passwordReg.test(value)) result = "至少 8 碼，需包含英文與數字";
-        else if (target.name === "confirm" && value !== form.elements.password.value.trim()) result = "輸入密碼不一致";
+        else if (target.name === "password" && !passwordReg.test(value))
+            result = "至少 8 碼，需包含英文與數字";
+        else if (target.name === "confirm" && value !== form.elements.password.value.trim())
+            result = "輸入密碼不一致";
     }
 
     target.setAttribute("aria-invalid", String(result !== ""));
@@ -92,7 +98,8 @@ const verify = (target: HTMLInputElement): boolean => {
 
 const formListener = (e: Event): void => {
     const target = e.target;
-    if (!(target instanceof HTMLInputElement) || !target.classList.contains("js-login-input")) return;
+    if (!(target instanceof HTMLInputElement) || !target.classList.contains("js-login-input"))
+        return;
     debounce(target, () => verify(target));
 
     const confirm = (e.currentTarget as AuthForm).elements.namedItem("confirm");
@@ -107,7 +114,7 @@ registerForm.addEventListener("input", formListener);
 const rememberKey = "rememberEmail";
 const savedEmail = localStorage.getItem(rememberKey);
 
-if (savedEmail){
+if (savedEmail) {
     loginForm.elements.email.defaultValue = savedEmail;
     loginForm.elements.remember.defaultChecked = true;
 }
@@ -124,7 +131,7 @@ const isFormValid = (form: AuthForm, title: string): boolean => {
     return isVerified;
 };
 
-const loginSuccess = async(title: string, email: string): Promise<void> => {
+const loginSuccess = async (title: string, email: string): Promise<void> => {
     localStorage.setItem(loginKey, email);
     await message.commonMessage(title);
     location.href = "./index.html";
@@ -137,8 +144,8 @@ const loginSubmit = (e: SubmitEvent): void => {
 
     const email = loginForm.elements.email.value.trim();
     const password = loginForm.elements.password.value.trim();
-    const isUser = getUsers().some(user => user.email === email && user.password === password);
-    if (!isUser){
+    const isUser = getUsers().some((user) => user.email === email && user.password === password);
+    if (!isUser) {
         void message.errorMessage("登入失敗", "帳號或密碼錯誤");
         return;
     }
@@ -160,12 +167,12 @@ const registerSubmit = (e: SubmitEvent): void => {
     const email = registerForm.elements.email.value.trim();
     const password = registerForm.elements.password.value.trim();
     const users = getUsers();
-    if (users.some(user => user.email === email)){
+    if (users.some((user) => user.email === email)) {
         void message.errorMessage("註冊失敗", "此信箱已註冊");
         return;
     }
 
-    users.push({email, password});
+    users.push({ email, password });
     saveUsers(users);
     void loginSuccess("註冊成功", email);
 };
@@ -177,6 +184,8 @@ const forget = document.querySelector<HTMLButtonElement>(".js-forget");
 
 if (!forget) throw new Error("Can't find forget button.");
 
-const forgetListener = (): void => {void message.commonMessage("此功能尚未開放", "info")};
+const forgetListener = (): void => {
+    void message.commonMessage("此功能尚未開放", "info");
+};
 
 forget.addEventListener("click", forgetListener);

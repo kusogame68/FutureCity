@@ -2,7 +2,7 @@
 
 A responsive future-city website built with Vite, EJS, Sass, and TypeScript, featuring light/dark themes, a Swiper banner, scroll animations, and a demo login page.
 
-Version 2.0 - Rebuilt from plain HTML / CSS / JS into Vite + EJS + Sass + TypeScript, with shared EJS partials, a loop-generated SCSS utility system, ESLint for consistent code style, and accessibility improvements.
+Version 2.0 - Rebuilt from plain HTML / CSS / JS into Vite + EJS + Sass + TypeScript, with shared EJS partials, a loop-generated SCSS utility system, ESLint and oxlint for code quality, Prettier for formatting, and accessibility improvements.
 
 **Live Demo:** https://kusogame68.github.io/FutureCity/
 
@@ -10,33 +10,35 @@ Version 2.0 - Rebuilt from plain HTML / CSS / JS into Vite + EJS + Sass + TypeSc
 
 ## Features
 
-* **Single-Page Home:** Brand, services, products, news, tech support, and contact sections, with smooth in-page navigation.
-* **Hero Banner:** Fade-in carousel with autoplay, pagination, and navigation, built with Swiper.
-* **Scroll Animations:** Section entrance animations powered by AOS (desktop only).
-* **Light / Dark Theme:** Follows the system preference by default; the user's choice is saved in `localStorage`.
-* **Responsive Layout:** Custom 12-column grid and utility classes, with a collapsible menu on smaller screens.
-* **Login Page:** Rain-on-glass background with rainyday.js, login / register tabs, debounced form validation, and a "remember me" option.
-* **Toast Messages:** Login, register, and logout feedback shown with SweetAlert2.
-* **BlurHash Placeholders:** Banner, tech, and login images show a blurred preview while loading, generated in `vite.config.ts` with sharp and blurhash.
-* **Skeleton Loading:** Product cards and the news block show a pulsing skeleton until their images load.
-* **Accessibility:** Semantic HTML, ARIA on interactive controls, labeled error messages, and `prefers-reduced-motion` support.
-* **Cookie Consent:** Accept / reject / settings banner; analytics only loads after the visitor opts in.
+- **Single-Page Home:** Brand, services, products, news, tech support, and contact sections, with smooth in-page navigation.
+- **Hero Banner:** Fade-in carousel with autoplay, pagination, and navigation, built with Swiper.
+- **Scroll Animations:** Section entrance animations powered by AOS (desktop only).
+- **Light / Dark Theme:** Follows the system preference by default; the user's choice is saved in `localStorage`.
+- **Responsive Layout:** Custom 12-column grid and utility classes, with a collapsible menu on smaller screens.
+- **Login Page:** Rain-on-glass background with rainyday.js, login / register tabs, debounced form validation, and a "remember me" option.
+- **Toast Messages:** Login, register, and logout feedback shown with SweetAlert2.
+- **BlurHash Placeholders:** Banner, tech, and login images show a blurred preview while loading, generated in `vite.config.ts` with sharp and blurhash.
+- **Skeleton Loading:** Product cards and the news block show a pulsing skeleton until their images load.
+- **Accessibility:** Semantic HTML, ARIA on interactive controls, labeled error messages, and `prefers-reduced-motion` support.
+- **Cookie Consent:** Accept / reject / settings banner; analytics only loads after the visitor opts in.
 
 ---
 
 ## Tech Stack
 
-* **Swiper**
-* **AOS**
-* **SweetAlert2**
-* **rainyday.js**
-* **Noto Sans TC**
-* **BlurHash**
-* **TypeScript**
-* **ESLint**
-* **Vite**
-* **EJS**
-* **Sass**
+- **Swiper**
+- **AOS**
+- **SweetAlert2**
+- **rainyday.js**
+- **Noto Sans TC**
+- **BlurHash**
+- **TypeScript**
+- **ESLint**
+- **oxlint**
+- **Prettier**
+- **Vite**
+- **EJS**
+- **Sass**
 
 ---
 
@@ -51,8 +53,8 @@ cd FutureCity
 
 ### 2. Prerequisites
 
-* **Node.js 24.18.0**
-* **pnpm**
+- **Node.js 24.18.0**
+- **pnpm**
 
 This project uses [fnm](https://github.com/Schniz/fnm) to manage Node.js and [Corepack](https://github.com/nodejs/corepack) to provide the exact pnpm version.
 
@@ -115,6 +117,10 @@ The browser opens `pages/index.html` automatically.
 
 ```
 FutureCity/
+├── .vscode/
+│   ├── extensions.json
+│   └── settings.json
+│
 ├── layout/
 │   ├── footer.ejs
 │   └── header.ejs
@@ -152,17 +158,21 @@ FutureCity/
 │   ├── login.ts
 │   └── main.ts
 │
+├── .editorconfig
 ├── .env.production
 ├── .gitattributes
 ├── .gitignore
 ├── .node-version
+├── .oxlintrc.json
+├── .prettierignore
+├── .prettierrc.json
+├── env.d.ts
 ├── eslint.config.ts
 ├── package.json
 ├── pnpm-lock.yaml
 ├── pnpm-workspace.yaml
 ├── tsconfig.json
 ├── tsconfig.app.json
-├── tsconfig.base.json
 ├── tsconfig.node.json
 └── vite.config.ts
 ```
@@ -171,6 +181,6 @@ FutureCity/
 
 ## Notes
 
-* **No Bootstrap or jQuery:** This project intentionally avoids Bootstrap and jQuery, focusing on core HTML, Sass, and vanilla TypeScript to build a solid foundation.
-* **Demo Login Only:** Accounts are stored in the browser's `localStorage`. There is no backend, so don't use a real password.
-* **Animations on Desktop:** AOS animations are turned off on mobile devices.
+- **No Bootstrap or jQuery:** This project intentionally avoids Bootstrap and jQuery, focusing on core HTML, Sass, and vanilla TypeScript to build a solid foundation.
+- **Demo Login Only:** Accounts are stored in the browser's `localStorage`. There is no backend, so don't use a real password.
+- **Animations on Desktop:** AOS animations are turned off on mobile devices.
