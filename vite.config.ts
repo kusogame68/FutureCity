@@ -14,15 +14,22 @@ const blur: Record<string, string> = {};
 
 await Promise.all(
     glob.sync("src/assets/{banner,tech,login}/*.webp").map(async (fileName) => {
-        const { data, info } = await sharp(fileName)
-            .resize(32, 32, { fit: "inside" })
-            .ensureAlpha()
-            .raw()
-            .toBuffer({ resolveWithObject: true });
+        const name = path.basename(fileName, ".webp");
 
-        blur[path.basename(fileName, ".webp")] = blurhashToDataUri(
-            encode(new Uint8ClampedArray(data), info.width, info.height, 4, 4),
-        );
+        try {
+            const { data, info } = await sharp(fileName)
+                .resize(32, 32, { fit: "inside" })
+                .ensureAlpha()
+                .raw()
+                .toBuffer({ resolveWithObject: true });
+
+            blur[name] = blurhashToDataUri(
+                encode(new Uint8ClampedArray(data), info.width, info.height, 4, 4),
+            );
+        } catch (err) {
+            console.warn(`[blur] Failed to generate placeholder for ${fileName}:`, err);
+            blur[name] = "";
+        }
     }),
 );
 
